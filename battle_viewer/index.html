@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#18221e"><title>Dungeonbound · 战斗档案</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head><body>
+<header><div class="brand"><span class="crest" aria-hidden="true">⚔</span><b>Dungeonbound</b><span class="section">战斗档案</span></div><span id="sync" role="status">正在读取…</span></header>
+<div class="layout"><aside><div class="heading"><h2>对战记录</h2><span id="count"></span></div><input id="search" type="search" placeholder="搜索对手…" aria-label="搜索对手"><nav id="battles" aria-label="对战记录"></nav></aside>
+<main><p id="empty">正在读取本机记录…</p><article hidden id="detail"><section class="hero"><div class="meta" id="when"></div><h1 id="title"></h1><div id="outcome"></div></section>
+<section class="metrics" id="metrics" aria-label="对战数据"></section>
+<section id="equipment" hidden><h2>触发过的装备</h2><div id="items"></div></section>
+<section class="timeline"><div class="heading"><h2>事件时间线</h2><span id="shown"></span></div><div class="controls"><div id="filters" aria-label="事件类别"></div><input id="query" type="search" placeholder="搜索事件、装备或状态…" aria-label="搜索事件"></div><p id="warning" hidden></p><div id="events"></div></section></article></main></div></body></html>

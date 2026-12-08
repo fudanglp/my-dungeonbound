@@ -1,0 +1,111 @@
+"""Serve the local Dungeonbound battle archive using Python's standard library."""
+import argparse
+import json
+import mimetypes
+import re
+from datetime import datetime, timezone
+from functools import lru_cache
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit
+
+WEB = Path(__file__).resolve().parent
+DEFAULT = Path.home() / '.local/share/Steam/steamapps/compatdata/5200620/pfx/drive_c/users/steamuser/AppData/Roaming/Godot/app_userdata/Dungeonbound/battle_records'
+SPRITES = WEB.parent / 'third_party/KyleDerZweite-dungeonbound/docs/planner/sprites'
+RECORD = re.compile(r'(\d{4}-\d\d-\d\dT\d\d-\d\d-\d\d)_\d+_(\d+)_(\d+)\.jsonl')
+OUTCOMES = {'squad_cleared': '胜利', 'player_died': '战败', 'battle_drawn': '平局'}
+
+
+def read_events(path):
+    events = []
+    skipped = 0
+    with path.open('rb') as stream:
+        for line in stream:
+            if not line.endswith(b'\n'):
+                break  # A recorder flush may be observed mid-line.
+            try:
+                row = json.loads(line)
+                if not isinstance(row, dict) or not isinstance(row.get('event'), str):
+                    raise ValueError('invalid event')
+                events.append(row)
+            except (UnicodeError, ValueError):
+                skipped += 1
+    return events, skipped
+
+
+@lru_cache(maxsize=1024)
+def summarize(path, mtime, size):
+    match = RECORD.fullmatch(path.name)
+    started = datetime.strptime(match[1], '%Y-%m-%dT%H-%M-%S').replace(tzinfo=timezone.utc)
+    rows, skipped = read_events(path)
+    enemies = []
+    outcome = '未结算'
+    for row in rows:
+        if row['event'] == 'enemy_engaged':
+            name = (row.get('enemy') or {}).get('display_name')
+            if name and name not in enemies:
+                enemies.append(name)
+        outcome = OUTCOMES.get(row['event'], outcome)
+    return dict(id=path.name, started=started.isoformat(), order=int(match[2]), number=int(match[3]),
+                enemies=enemies, outcome=outcome, count=len(rows), skipped=skipped,
+                elapsed=max((r.get('elapsed_us', 0) for r in rows), default=0), version=f'{mtime}-{size}')
+
+
+class Handler(BaseHTTPRequestHandler):
+    def send_body(self, data, content_type):
+        self.send_response(200)
+        self.send_header('Content-Type', content_type)
+        self.send_header('Content-Length', str(len(data)))
+        self.send_header('Cache-Control', 'no-cache')
+        self.end_headers()
+        self.wfile.write(data)
+
+    def send_json(self, value):
+        self.send_body(json.dumps(value, ensure_ascii=False).encode(), 'application/json; charset=utf-8')
+
+    def do_GET(self):
+        route = urlsplit(self.path).path
+        try:
+            if route == '/api/battles':
+                summaries = []
+                for path in self.server.records.glob('*.jsonl'):
+                    if RECORD.fullmatch(path.name) and not path.is_symlink():
+                        try:
+                            stat = path.stat()
+                            summaries.append(summarize(path, stat.st_mtime_ns, stat.st_size))
+                        except FileNotFoundError:
+                            continue
+                self.send_json(sorted(summaries, key=lambda b: (b['started'], b['order']), reverse=True))
+                return
+            name = route.removeprefix('/api/battles/')
+            if route.startswith('/api/battles/') and RECORD.fullmatch(name):
+                path = self.server.records / name
+                if not path.is_symlink():
+                    rows, skipped = read_events(path)
+                    self.send_json({'events': rows, 'skipped': skipped})
+                    return
+            if route in ('/', '/app.js', '/style.css'):
+                path = WEB / ('index.html' if route == '/' else route[1:])
+            elif re.fullmatch(r'/sprites/[a-zA-Z0-9_-]+\.png', route):
+                path = SPRITES / route.split('/')[-1]
+            else:
+                self.send_error(404)
+                return
+            self.send_body(path.read_bytes(), mimetypes.guess_type(path)[0] or 'application/octet-stream')
+        except FileNotFoundError:
+            self.send_error(404)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        except OSError:
+            self.send_error(500, 'Cannot read the battle archive')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--records', type=Path, default=DEFAULT)
+    parser.add_argument('--port', type=int, default=8765)
+    args = parser.parse_args()
+    with ThreadingHTTPServer(('127.0.0.1', args.port), Handler) as server:
+        server.records = args.records
+        print(f'http://127.0.0.1:{args.port}  {server.records}', flush=True)
+        server.serve_forever()

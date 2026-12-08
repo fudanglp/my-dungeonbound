@@ -1,0 +1,965 @@
+{
+  "steam_app_id": 5200620,
+  "steam_build_id": 27229087,
+  "sources": {
+    "quests": "res://game/data/quests.json",
+    "roguelite_quests": "res://game/data/roguelite_quests.json"
+  },
+  "quests": [
+    {
+      "id": "kill_100",
+      "display_name": "Slayer",
+      "description": "Kill 100 enemies",
+      "category": "Combat",
+      "metric": "kills",
+      "target": 100,
+      "reward_gold": 200
+    },
+    {
+      "id": "kill_500",
+      "display_name": "Butcher",
+      "description": "Kill 500 enemies",
+      "category": "Combat",
+      "metric": "kills",
+      "target": 500,
+      "reward_item": "sanguine_rapier"
+    },
+    {
+      "id": "kill_2000",
+      "display_name": "Exterminator",
+      "description": "Kill 2000 enemies",
+      "category": "Combat",
+      "metric": "kills",
+      "target": 2000,
+      "reward_item": "ursine_ripper"
+    },
+    {
+      "id": "elites_25",
+      "display_name": "Elite Hunter",
+      "description": "Kill 25 elite enemies",
+      "category": "Combat",
+      "metric": "elites",
+      "target": 25,
+      "reward_sp": 3
+    },
+    {
+      "id": "bosses_10",
+      "display_name": "Regicide",
+      "description": "Kill 10 bosses",
+      "category": "Combat",
+      "metric": "bosses",
+      "target": 10,
+      "reward_item": "galeforce_trident"
+    },
+    {
+      "id": "die_10",
+      "display_name": "Persistence",
+      "description": "Die 10 times",
+      "category": "General",
+      "metric": "deaths",
+      "target": 10,
+      "reward_gold": 150
+    },
+    {
+      "id": "runs_25",
+      "display_name": "Veteran Delver",
+      "description": "Start 25 runs",
+      "category": "General",
+      "metric": "runs",
+      "target": 25,
+      "reward_sp": 5
+    },
+    {
+      "id": "clear_all",
+      "display_name": "Dungeonbound",
+      "description": "Clear all 5 dungeons",
+      "category": "General",
+      "metric": "dungeons_cleared",
+      "target": 5,
+      "reward_item": "gildmarch_scepter"
+    },
+    {
+      "id": "void_realm",
+      "display_name": "Into the Void",
+      "description": "Clear Act 5, The Dungeon",
+      "category": "General",
+      "metric": "final_dungeon_cleared",
+      "target": 1,
+      "reward_unlock_dungeon": "dungeon_6"
+    },
+    {
+      "id": "upgrades_10",
+      "display_name": "Apprentice Smith",
+      "description": "Upgrade items 10 times",
+      "category": "Items",
+      "metric": "item_upgrades",
+      "target": 10,
+      "reward_gold": 300
+    },
+    {
+      "id": "upgrades_50",
+      "display_name": "Master Smith",
+      "description": "Upgrade items 50 times",
+      "category": "Items",
+      "metric": "item_upgrades",
+      "target": 50,
+      "reward_item": "prospectors_kit"
+    },
+    {
+      "id": "item_lv5",
+      "display_name": "Refinement",
+      "description": "Get an item to level 5",
+      "category": "Items",
+      "metric": "best_item_level",
+      "target": 5,
+      "reward_sp": 2
+    },
+    {
+      "id": "item_lv10",
+      "display_name": "Perfection",
+      "description": "Get an item to level 10",
+      "category": "Items",
+      "metric": "best_item_level",
+      "target": 10,
+      "reward_item": "foundation_cleaver"
+    },
+    {
+      "id": "dragons_25",
+      "display_name": "Dragonslayer",
+      "description": "Kill 25 dragons",
+      "category": "Combat",
+      "metric": "tag_kills",
+      "tag": "dragon",
+      "target": 25,
+      "reward_sp": 5
+    },
+    {
+      "id": "undead_100",
+      "display_name": "Gravecleaner",
+      "description": "Kill 100 undead",
+      "category": "Combat",
+      "metric": "tag_kills",
+      "tag": "undead",
+      "target": 100,
+      "reward_gold": 400
+    },
+    {
+      "id": "beasts_100",
+      "display_name": "Beast Tamer",
+      "description": "Kill 100 beasts",
+      "category": "Combat",
+      "metric": "tag_kills",
+      "tag": "beast",
+      "target": 100,
+      "reward_gold": 300
+    },
+    {
+      "id": "demons_50",
+      "display_name": "Demonbane",
+      "description": "Kill 50 demons",
+      "category": "Combat",
+      "metric": "tag_kills",
+      "tag": "demon",
+      "target": 50,
+      "reward_sp": 4
+    },
+    {
+      "id": "goblins_100",
+      "display_name": "Warren Cleaner",
+      "description": "Kill 100 Earth enemies",
+      "category": "Combat",
+      "metric": "tag_kills",
+      "tag": "earth",
+      "target": 100,
+      "reward_gold": 250
+    },
+    {
+      "id": "vampires_7",
+      "display_name": "Van Helsing",
+      "description": "Kill 7 vampires",
+      "category": "Combat",
+      "metric": "tag_kills",
+      "tag": "vampiric",
+      "target": 7,
+      "reward_gold": 500
+    },
+    {
+      "id": "inflict_100",
+      "display_name": "Afflicter",
+      "description": "Inflict 100 status effects",
+      "category": "Combat",
+      "metric": "status_inflicted",
+      "target": 100,
+      "reward_gold": 300
+    },
+    {
+      "id": "inflict_500",
+      "display_name": "Plaguebringer",
+      "description": "Inflict 500 status effects",
+      "category": "Combat",
+      "metric": "status_inflicted",
+      "target": 500,
+      "reward_item": "septic_reaver"
+    },
+    {
+      "id": "status_dmg_5000",
+      "display_name": "Slow Death",
+      "description": "Deal 5000 damage with status effects",
+      "category": "Combat",
+      "metric": "status_damage",
+      "target": 5000,
+      "reward_gold": 600
+    },
+    {
+      "id": "fuse_5",
+      "display_name": "Alchemist",
+      "description": "Fuse 5 items at the forge",
+      "category": "Items",
+      "metric": "items_fused",
+      "target": 5,
+      "reward_gold": 300
+    },
+    {
+      "id": "fuse_15",
+      "display_name": "Master Melder",
+      "description": "Fuse 15 items at the forge",
+      "category": "Items",
+      "metric": "items_fused",
+      "target": 15,
+      "reward_item": "emberbreaker"
+    },
+    {
+      "id": "curse_5",
+      "display_name": "Dark Bargainer",
+      "description": "Curse 5 items",
+      "category": "Items",
+      "metric": "items_cursed",
+      "target": 5,
+      "reward_sp": 3
+    },
+    {
+      "id": "curse_15",
+      "display_name": "Hexbound",
+      "description": "Curse 15 items",
+      "category": "Items",
+      "metric": "items_cursed",
+      "target": 15,
+      "reward_item": "stormbound_sabre"
+    },
+    {
+      "id": "upgrades_100",
+      "display_name": "Grandmaster Smith",
+      "description": "Upgrade items 100 times",
+      "category": "Items",
+      "metric": "item_upgrades",
+      "target": 100,
+      "reward_gold": 1000
+    },
+    {
+      "id": "item_lv7",
+      "display_name": "Tempering",
+      "description": "Get an item to level 7",
+      "category": "Items",
+      "metric": "best_item_level",
+      "target": 7,
+      "reward_sp": 3
+    }
+  ],
+  "roguelite_quests": [
+    {
+      "id": "rl_hero_fallen_paladin",
+      "display_name": "Broken Oath",
+      "description": "Curse 10 items while using the Paladin",
+      "category": "Heroes",
+      "metric": "items_cursed:paladin",
+      "target": 10,
+      "reward_hero": "fallen_paladin"
+    },
+    {
+      "id": "rl_beat_act_1",
+      "display_name": "First Steps",
+      "description": "Beat Act 1",
+      "category": "Heroes",
+      "metric": "act_won:1",
+      "target": 1,
+      "reward_hero": "albus",
+      "meeting": "Good luck, the realm is counting on you."
+    },
+    {
+      "id": "rl_act5_elites",
+      "display_name": "Sol Knight",
+      "description": "Beat 2 Act 5 elites",
+      "category": "Heroes",
+      "metric": "act_elites:5",
+      "target": 2,
+      "reward_hero": "rl_warrior"
+    },
+    {
+      "id": "rl_win_flame_knight",
+      "display_name": "Knight's Oath",
+      "description": "Win a climb with the Black Knight (beat floor 8)",
+      "category": "Heroes",
+      "metric": "climbs_won:black_knight",
+      "target": 1
+    },
+    {
+      "id": "rl_win_fire_angel",
+      "display_name": "Holy Fire",
+      "description": "Win a climb with the Paladin (beat floor 8)",
+      "category": "Heroes",
+      "metric": "climbs_won:paladin",
+      "target": 1,
+      "reward_hero": "fire_angel"
+    },
+    {
+      "id": "rl_rivals_10",
+      "display_name": "Challenger",
+      "description": "Beat 10 PvP players",
+      "category": "Combat",
+      "metric": "rivals_beaten",
+      "target": 10
+    },
+    {
+      "id": "rl_rivals_50",
+      "display_name": "Duelist",
+      "description": "Beat 50 PvP players",
+      "category": "Combat",
+      "metric": "rivals_beaten",
+      "target": 50
+    },
+    {
+      "id": "rl_rival_deaths_25",
+      "display_name": "Fallen",
+      "description": "Die to 25 PvP players",
+      "category": "Combat",
+      "metric": "rival_deaths",
+      "target": 25
+    },
+    {
+      "id": "rl_monsters_150",
+      "display_name": "Beast Hunter",
+      "description": "Kill 150 monsters in climbs",
+      "category": "Combat",
+      "metric": "monsters_killed",
+      "target": 150
+    },
+    {
+      "id": "rl_fuse_50",
+      "display_name": "Forgemaster",
+      "description": "Fuse 50 items",
+      "category": "Items",
+      "metric": "items_fused",
+      "target": 50
+    },
+    {
+      "id": "rl_sell_100",
+      "display_name": "Merchant",
+      "description": "Sell 100 items",
+      "category": "Items",
+      "metric": "items_sold",
+      "target": 100
+    },
+    {
+      "id": "rl_buy_150",
+      "display_name": "Hoarder",
+      "description": "Buy 150 items from shops",
+      "category": "Items",
+      "metric": "items_bought",
+      "target": 150
+    },
+    {
+      "id": "rl_rerolls_50",
+      "display_name": "Restless",
+      "description": "Reroll the shop 50 times",
+      "category": "Items",
+      "metric": "shop_rerolls",
+      "target": 50,
+      "reward_hero": "rl_archer"
+    },
+    {
+      "id": "rl_runes_20",
+      "display_name": "Runecarver",
+      "description": "Earn 20 runes",
+      "category": "General",
+      "metric": "runes_earned",
+      "target": 20
+    },
+    {
+      "id": "rl_floor_12",
+      "display_name": "Deep Delver",
+      "description": "Reach floor 12 in a climb",
+      "category": "General",
+      "metric": "best_floor",
+      "target": 12
+    },
+    {
+      "id": "rl_wins_3",
+      "display_name": "Veteran",
+      "description": "Win 3 climbs (beat floor 8)",
+      "category": "General",
+      "metric": "climbs_won",
+      "target": 3
+    },
+    {
+      "id": "rl_win_rl_warrior",
+      "display_name": "Crusade",
+      "description": "Win a climb with Joshua (beat floor 8)",
+      "category": "Heroes",
+      "metric": "climbs_won:templar_knight",
+      "target": 1,
+      "reward_item": "judgment"
+    },
+    {
+      "id": "rl_win_relic_hunter",
+      "display_name": "Treasure Seeker",
+      "description": "Win a climb with the Thief (beat floor 8)",
+      "category": "Heroes",
+      "metric": "climbs_won:gutter_rat",
+      "target": 1,
+      "reward_item": "master_synergy"
+    },
+    {
+      "id": "rl_win_gale_dancer",
+      "display_name": "Eye of the Storm",
+      "description": "Win a climb with Snuffy (beat floor 8)",
+      "category": "Heroes",
+      "metric": "climbs_won:snuffy",
+      "target": 1,
+      "reward_item": "royal_sunstone"
+    },
+    {
+      "id": "rl_win_stormcaller",
+      "display_name": "Thunderhead",
+      "description": "Win a climb with the Valkyrie (beat floor 8)",
+      "category": "Heroes",
+      "metric": "climbs_won:valkyrie",
+      "target": 1,
+      "reward_item": "archons_staff"
+    },
+    {
+      "id": "rl_win_blood_countess",
+      "display_name": "Blood Moon",
+      "description": "Win a climb with Makken (beat floor 8)",
+      "category": "Heroes",
+      "metric": "climbs_won:makken",
+      "target": 1,
+      "reward_item": "red_death"
+    },
+    {
+      "id": "rl_win_wyrmblood",
+      "display_name": "Dragonborn",
+      "description": "Win a climb with Sansara (beat floor 8)",
+      "category": "Heroes",
+      "metric": "climbs_won:sansara",
+      "target": 1,
+      "reward_item": "apocalypse_fang"
+    },
+    {
+      "id": "rl_win_rl_archer",
+      "display_name": "True Aim",
+      "description": "Win a climb with the Windrunner (beat floor 8)",
+      "category": "Heroes",
+      "metric": "climbs_won:rl_archer",
+      "target": 1,
+      "reward_item": "worldpiercer"
+    },
+    {
+      "id": "rl_win_ironclad",
+      "display_name": "Unbroken",
+      "description": "Win a climb with Atlas (beat floor 8)",
+      "category": "Heroes",
+      "metric": "climbs_won:tank",
+      "target": 1,
+      "reward_item": "warlords_torc"
+    },
+    {
+      "id": "rl_win_gravewarden",
+      "display_name": "Long Winter",
+      "description": "Win a climb with Hades (beat floor 8)",
+      "category": "Heroes",
+      "metric": "climbs_won:grand_necro",
+      "target": 1,
+      "reward_item": "endless_winter"
+    },
+    {
+      "id": "rl_floor_15",
+      "display_name": "Abyss Walker",
+      "description": "Reach floor 15 in a climb",
+      "category": "General",
+      "metric": "best_floor",
+      "target": 15,
+      "reward_item": "reality_breaker"
+    },
+    {
+      "id": "rl_final_boss",
+      "display_name": "Kingslayer",
+      "description": "Defeat the King in Act 5",
+      "category": "Heroes",
+      "metric": "final_boss_beaten",
+      "target": 1,
+      "reward_hero": "rl_king"
+    },
+    {
+      "id": "rl_rivals_100",
+      "display_name": "Undisputed",
+      "description": "Beat 100 PvP players",
+      "category": "Combat",
+      "metric": "rivals_beaten",
+      "target": 100,
+      "reward_relic": "champions_laurel"
+    },
+    {
+      "id": "rl_floor_10",
+      "display_name": "High Ground",
+      "description": "Reach floor 10 in a climb",
+      "category": "General",
+      "metric": "best_floor",
+      "target": 10,
+      "reward_relic": "summit_banner"
+    },
+    {
+      "id": "rl_fuse_20",
+      "display_name": "Apprentice Smith",
+      "description": "Fuse 20 items",
+      "category": "Items",
+      "metric": "items_fused",
+      "target": 20,
+      "reward_relic": "smiths_mark"
+    },
+    {
+      "id": "rl_rerolls_150",
+      "display_name": "High Roller",
+      "description": "Reroll shops 150 times",
+      "category": "Items",
+      "metric": "shop_rerolls",
+      "target": 150,
+      "reward_relic": "gamblers_purse"
+    },
+    {
+      "id": "rl_relics_15",
+      "display_name": "Reliquarian",
+      "description": "Claim 15 relics",
+      "category": "General",
+      "metric": "relics_taken",
+      "target": 15,
+      "reward_relic": "reliquary"
+    },
+    {
+      "id": "rl_monsters_400",
+      "display_name": "Exterminator",
+      "description": "Kill 400 monsters in climbs",
+      "category": "Combat",
+      "metric": "monsters_killed",
+      "target": 400,
+      "reward_relic": "archmages_sigil"
+    },
+    {
+      "id": "rl_wins_5",
+      "display_name": "Veteran Climber",
+      "description": "Win 5 climbs (beat floor 8)",
+      "category": "General",
+      "metric": "climbs_won",
+      "target": 5,
+      "reward_relic": "prism_of_kinship"
+    },
+    {
+      "id": "coop_floors_20",
+      "display_name": "Shoulder to Shoulder",
+      "description": "Reach 20 new floors in co-op climbs",
+      "category": "Co-op",
+      "metric": "coop_floors",
+      "target": 20,
+      "reward_relic": "shared_purse"
+    },
+    {
+      "id": "coop_win_1",
+      "display_name": "War Band",
+      "description": "Win a co-op climb (beat floor 8 as a team)",
+      "category": "Co-op",
+      "metric": "coop_climbs_won",
+      "target": 1,
+      "reward_relic": "war_band_standard"
+    },
+    {
+      "id": "coop_gifts_10",
+      "display_name": "Open Hand",
+      "description": "Give 10 items to teammates",
+      "category": "Co-op",
+      "metric": "coop_gifts",
+      "target": 10,
+      "reward_relic": "comrades_token"
+    },
+    {
+      "id": "coop_royal_blade",
+      "display_name": "Sword of the Court",
+      "description": "Give 5 items to teammates",
+      "category": "Co-op",
+      "metric": "coop_gifts",
+      "target": 5,
+      "reward_item": "royal_blade"
+    },
+    {
+      "id": "coop_royal_aegis",
+      "display_name": "Shield of the Court",
+      "description": "Reach 10 new floors in co-op climbs",
+      "category": "Co-op",
+      "metric": "coop_floors",
+      "target": 10,
+      "reward_item": "royal_aegis"
+    },
+    {
+      "id": "coop_royal_longbow",
+      "display_name": "Bow of the Court",
+      "description": "Win 2 co-op climbs (beat floor 8 as a team)",
+      "category": "Co-op",
+      "metric": "coop_climbs_won",
+      "target": 2,
+      "reward_item": "royal_longbow"
+    },
+    {
+      "id": "coop_prism_dagger",
+      "display_name": "Through the Glass",
+      "description": "Give 30 items to teammates",
+      "category": "Co-op",
+      "metric": "coop_gifts",
+      "target": 30,
+      "reward_item": "prism_dagger"
+    },
+    {
+      "id": "demo_monsters_30",
+      "display_name": "First Blood",
+      "description": "Kill 30 monsters in climbs",
+      "category": "Heroes",
+      "metric": "monsters_killed",
+      "target": 30,
+      "reward_hero": "boxer",
+      "demo": true
+    },
+    {
+      "id": "rl_king_500k",
+      "display_name": "Death's Door",
+      "description": "Deal 500,000 damage to Death in one fight",
+      "category": "Combat",
+      "metric": "king_best",
+      "target": 500000,
+      "reward_item": "kings_crown"
+    },
+    {
+      "id": "rl_king_1m",
+      "display_name": "Cheating Death",
+      "description": "Deal 1,000,000 damage to Death in one fight",
+      "category": "Combat",
+      "metric": "king_best",
+      "target": 1000000
+    },
+    {
+      "id": "rl_king_1b",
+      "display_name": "Death Defier",
+      "description": "Deal 1,000,000,000 damage to Death in one fight",
+      "category": "Combat",
+      "metric": "king_best",
+      "target": 1000000000
+    },
+    {
+      "id": "rl_bleed_jeiku",
+      "display_name": "First Cut",
+      "description": "Apply Bleed to 10 different enemies",
+      "category": "Heroes",
+      "metric": "enemies_bled",
+      "target": 10,
+      "reward_hero": "jeiku"
+    },
+    {
+      "id": "rl_vampire_pact",
+      "display_name": "Blood Pact",
+      "description": "Beat 10 vampiric enemies and collect 10 arcane items",
+      "category": "Combat",
+      "metric": "vampiric_kills",
+      "target": 20,
+      "parts": [
+        {
+          "metric": "vampiric_kills",
+          "target": 10
+        },
+        {
+          "metric": "vampiric_items",
+          "target": 10
+        }
+      ]
+    },
+    {
+      "id": "rl_deaths_100",
+      "display_name": "Undying",
+      "description": "Die 100 times in climbs",
+      "category": "Heroes",
+      "metric": "climb_deaths",
+      "target": 100,
+      "reward_hero": "midas"
+    },
+    {
+      "id": "rl_halloween_butcher",
+      "display_name": "Carving Night",
+      "description": "Win a climb with Pumpkin Head (beat floor 8)",
+      "category": "Heroes",
+      "metric": "climbs_won:rl_pumpkin",
+      "target": 1,
+      "reward_hero": "rl_butcher"
+    },
+    {
+      "id": "rl_hero_tamer",
+      "display_name": "Beast Friend",
+      "description": "Win a climb with 3 or more Beast items equipped (beat floor 8)",
+      "category": "Heroes",
+      "metric": "climbs_won_beasts",
+      "target": 1,
+      "reward_hero": "tamer"
+    },
+    {
+      "id": "rl_halloween_haunted",
+      "display_name": "Haunted House",
+      "description": "Buy 13 poison items from shops",
+      "category": "Items",
+      "metric": "haunted_items_bought",
+      "target": 13
+    },
+    {
+      "id": "rl_hero_hades",
+      "display_name": "Gates of the Underworld",
+      "description": "Beat Act 3",
+      "category": "Heroes",
+      "metric": "act_won:3",
+      "target": 1,
+      "reward_hero": "grand_necro"
+    },
+    {
+      "id": "rl_hero_sansara",
+      "display_name": "Wyrm's Awakening",
+      "description": "Beat Act 5",
+      "category": "Heroes",
+      "metric": "act_won:5",
+      "target": 1,
+      "reward_hero": "sansara"
+    },
+    {
+      "id": "rl_hero_black_knight",
+      "display_name": "Broken Oath",
+      "description": "Defeat the Flame Knight in Act 2",
+      "category": "Heroes",
+      "metric": "kills:Flame Knight",
+      "act": 2,
+      "target": 1,
+      "reward_hero": "black_knight"
+    },
+    {
+      "id": "rl_hero_makken",
+      "display_name": "Stake Through the Heart",
+      "description": "Defeat Makken in Act 3",
+      "category": "Heroes",
+      "metric": "kills:Makken",
+      "act": 3,
+      "target": 1,
+      "reward_hero": "makken"
+    },
+    {
+      "id": "rl_hero_atlas",
+      "display_name": "Toppled Titan",
+      "description": "Defeat Atlas in Act 5",
+      "category": "Heroes",
+      "metric": "kills:Atlas",
+      "act": 5,
+      "target": 1,
+      "reward_hero": "tank"
+    },
+    {
+      "id": "rl_hero_thief",
+      "display_name": "Thick as Thieves",
+      "description": "Defeat 25 Thieves",
+      "category": "Heroes",
+      "metric": "kills:Thief",
+      "target": 25,
+      "reward_hero": "gutter_rat"
+    },
+    {
+      "id": "rl_hero_achlys",
+      "display_name": "Venom Collector",
+      "description": "Buy 10 poison weapons",
+      "category": "Heroes",
+      "metric": "poison_weapons_bought",
+      "target": 10,
+      "reward_hero": "plague_doctor"
+    },
+    {
+      "id": "rl_hero_paladin",
+      "display_name": "Laying on Hands",
+      "description": "Heal 5000 HP in climbs",
+      "category": "Heroes",
+      "metric": "hp_healed",
+      "target": 5000,
+      "reward_hero": "paladin"
+    },
+    {
+      "id": "rl_hero_snuffy",
+      "display_name": "Quick Paws",
+      "description": "Reach 20 Speed in a climb",
+      "category": "Heroes",
+      "metric": "speed_20_reached",
+      "target": 1,
+      "reward_hero": "snuffy"
+    },
+    {
+      "id": "rl_hero_himiko",
+      "display_name": "Deeper Still",
+      "description": "Reach floor 5 in a climb",
+      "category": "Heroes",
+      "metric": "best_floor",
+      "target": 5,
+      "reward_hero": "himiko"
+    },
+    {
+      "id": "rl_hero_haru",
+      "display_name": "First Blood",
+      "description": "Kill 30 monsters in climbs",
+      "category": "Heroes",
+      "metric": "monsters_killed",
+      "target": 30,
+      "reward_hero": "boxer"
+    },
+    {
+      "id": "rl_hero_valkyrie",
+      "display_name": "Road to Valhalla",
+      "description": "Beat 25 rivals",
+      "category": "Heroes",
+      "metric": "rivals_beaten",
+      "target": 25,
+      "reward_hero": "valkyrie"
+    },
+    {
+      "id": "rl_hero_zagreus",
+      "display_name": "Try, Try Again",
+      "description": "Die 25 times in climbs",
+      "category": "Heroes",
+      "metric": "climb_deaths",
+      "target": 25,
+      "reward_hero": "dark_arts_professor"
+    },
+    {
+      "id": "rl_hero_alchemist",
+      "display_name": "Apothecary's Tab",
+      "description": "Buy 15 potions in climbs",
+      "category": "Heroes",
+      "metric": "potions_bought",
+      "target": 15,
+      "reward_hero": "alchemist"
+    },
+    {
+      "id": "rl_hero_jerry",
+      "display_name": "Who's Jerry?",
+      "description": "Defeat 25 Jerrys",
+      "category": "Heroes",
+      "metric": "jerrys_beaten",
+      "target": 25,
+      "reward_hero": "jerry"
+    },
+    {
+      "id": "rl_hero_erebus",
+      "display_name": "Primordial Night",
+      "description": "Win a climb with Zagreus (beat floor 8)",
+      "category": "Heroes",
+      "metric": "climbs_won:dark_arts_professor",
+      "target": 1,
+      "reward_hero": "erebus"
+    },
+    {
+      "id": "rl_hero_relic_hunter",
+      "display_name": "Finders Keepers",
+      "description": "Claim 25 relics",
+      "category": "Heroes",
+      "metric": "relics_taken",
+      "target": 25,
+      "reward_hero": "relic_hunter"
+    },
+    {
+      "id": "rl_hero_wyrmblood",
+      "display_name": "Dragon Hoarder",
+      "description": "Buy 10 fire items",
+      "category": "Heroes",
+      "metric": "dragon_items_bought",
+      "target": 10,
+      "reward_hero": "wyrmblood"
+    },
+    {
+      "id": "rl_hero_stonefist",
+      "display_name": "Way of the Fist",
+      "description": "Defeat 10 Monks",
+      "category": "Heroes",
+      "metric": "kills:Monk",
+      "target": 10,
+      "reward_hero": "rl_monk"
+    },
+    {
+      "id": "rl_all_achievements",
+      "display_name": "Completionist",
+      "description": "Unlock every achievement",
+      "category": "General",
+      "metric": "achievements",
+      "target": 1
+    },
+    {
+      "id": "rl_hero_the_kidd",
+      "display_name": "The Whole Act",
+      "description": "Inflict 6 different statuses in one battle",
+      "category": "Heroes",
+      "metric": "six_statuses_battle",
+      "target": 1,
+      "reward_hero": "the_kidd"
+    },
+    {
+      "id": "rl_kidd_rivals_30",
+      "display_name": "Who's Laughing Now?",
+      "description": "Kill 30 rivals with The Kidd",
+      "category": "Combat",
+      "metric": "rivals_beaten:the_kidd",
+      "target": 30
+    },
+    {
+      "id": "rl_prankster",
+      "display_name": "The Prankster",
+      "description": "Apply Hex to 30 rivals",
+      "category": "Combat",
+      "metric": "rivals_hexed",
+      "target": 30
+    },
+    {
+      "id": "rl_absolutely_insane",
+      "display_name": "Absolutely Insane",
+      "description": "Grow Squire's Shortswords by 150 Dmg in climbs",
+      "category": "Combat",
+      "metric": "shortsword_dmg_grown",
+      "target": 150
+    },
+    {
+      "id": "rl_critikal",
+      "display_name": "Cr1TiKaL hit",
+      "description": "Reach floor 8 without upgrading or merging an item",
+      "category": "General",
+      "metric": "pure_floor_8",
+      "target": 1
+    },
+    {
+      "id": "rl_eat_your_greens",
+      "display_name": "Eat Your Greens",
+      "description": "Win 5 climbs with The Kidd (beat floor 8)",
+      "category": "Heroes",
+      "metric": "climbs_won:the_kidd",
+      "target": 5
+    },
+    {
+      "id": "rl_eat_your_broccoli",
+      "display_name": "5 fruits and vegetables",
+      "description": "Win 5 battles with The Kidd wearing the Broccoli Man portrait",
+      "category": "Heroes",
+      "metric": "broccoli_battles_won",
+      "target": 5
+    }
+  ]
+}

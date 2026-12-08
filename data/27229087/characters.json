@@ -1,0 +1,2451 @@
+{
+  "steam_app_id": 5200620,
+  "steam_build_id": 27229087,
+  "sources": {
+    "base_characters": "CharacterDB._characters",
+    "roguelite_characters": "res://game/data/roguelite_characters.json"
+  },
+  "base_characters": [
+    {
+      "base_stats": {
+        "absorb_gain_atk": 0,
+        "absorb_heal": 0,
+        "absorb_pool_regen": 0,
+        "absorb_reflect": 0.0,
+        "absorb_stun_chance": 0.0,
+        "absorb_timer_charge": 0.0,
+        "absorb_vuln_chance": 0.0,
+        "aoe_chance": 0.0,
+        "armor": 0,
+        "armor_pct": 0.0,
+        "armor_pool_mult": 0.0,
+        "atk": 10,
+        "atk_pct": 0.0,
+        "bleed_dmg_bonus": 0.0,
+        "bleed_on_hit_chance": 0.0,
+        "bless_armor_min": 0.0,
+        "bless_armor_pct": 0.0,
+        "bless_atk_min": 0.0,
+        "bless_atk_pct": 0.0,
+        "bless_max_hp_min": 0.0,
+        "bless_max_hp_pct": 0.0,
+        "block_chance": 0.15,
+        "block_regen": 0.2,
+        "bonus_vs_fast": 0.0,
+        "bonus_vs_full_hp": 0.0,
+        "bonus_vs_half_hp": 0.0,
+        "burn_dmg_bonus": 0.0,
+        "burn_immunity": 0.0,
+        "burn_on_hit_chance": 0.0,
+        "burn_on_hit_extra": 0,
+        "burn_start_chance": 0.0,
+        "burn_start_stacks": 0,
+        "burn_thorns_chance": 0.0,
+        "chain_hit_chance": 0.0,
+        "class_affinity": 0.0,
+        "cleanse_all_chance": 0.0,
+        "cleanse_bleed_chance": 0.0,
+        "cleanse_burn_chance": 0.0,
+        "cleanse_poison_chance": 0.0,
+        "counter_after_dodge_chance": 0.0,
+        "crit_chance": 0.05,
+        "crit_multiplier": 1.1,
+        "dmg_type": "physical",
+        "dmg_while_pool_intact": 0.0,
+        "dodge_chance": 0.0,
+        "dungeon_affinity": 0.0,
+        "enrage_on_hit_chance": 0.0,
+        "floor_heal_percent": 0.15,
+        "freeze_immunity": 0.0,
+        "freeze_on_hit_chance": 0.0,
+        "freeze_start_chance": 0.0,
+        "freeze_start_stacks": 0,
+        "freeze_thorns_chance": 0.0,
+        "frostburn_dmg": 0.0,
+        "hex_on_crit": 0,
+        "hex_stack_bonus": 0.0,
+        "hex_stack_per_level": 0.0,
+        "lifesteal": 0.0,
+        "luck": 0.0,
+        "magic_resist": 0.0,
+        "mana_power": 0.0,
+        "max_hp": 44,
+        "max_hp_pct": 0.0,
+        "max_mana": 0,
+        "multistrike_chance": 0.0,
+        "poison_damage_cut": 0.0,
+        "poison_dmg_bonus": 0.0,
+        "poison_stack_bonus": 0.0,
+        "potion_save_chance": 0.0,
+        "quad_strike_chance": 0.0,
+        "regen_heal_bonus": 0.0,
+        "regen_on_attack_chance": 0.0,
+        "regen_on_hurt_chance": 0.0,
+        "regen_start_stacks": 0,
+        "relic_atk_pct": 0.0,
+        "relic_max_hp_pct": 0.0,
+        "sleight_chance": 0.0,
+        "speed": 9.0,
+        "stun_dmg_bonus": 0.0,
+        "stun_immunity": 0.0,
+        "stun_on_hit_chance": 0.0,
+        "stun_resist": 0.0,
+        "stun_start_chance": 0.0,
+        "stun_start_stacks": 0,
+        "stun_thorns_chance": 0.0,
+        "tag_affinity": 0.0,
+        "thorns_damage": 0,
+        "trigger_after_dodge_chance": 0.0,
+        "triple_strike_chance": 0.0
+      },
+      "brews_potions": false,
+      "currency_icon": null,
+      "currency_name": "Gold",
+      "description": "Light and quick. The bow hits hardest of all but has limited shots each battle.",
+      "display_name": "Archer",
+      "frame_position": [
+        -60.0,
+        -30.0
+      ],
+      "frame_size": 520.0,
+      "hidden_name": false,
+      "icon_focus": [
+        0.5,
+        0.180000007152557
+      ],
+      "icon_zoom": 3.0,
+      "id": "archer",
+      "innate_weapon_slots": 1,
+      "log_color": "(0.85, 0.4, 0.42, 1.0)",
+      "portrait": "res://sprites/characters/Archer.png",
+      "subclasses": [],
+      "tagline": "",
+      "uses_bow": true,
+      "skill_tree_id": "archer"
+    },
+    {
+      "base_stats": {
+        "absorb_gain_atk": 0,
+        "absorb_heal": 0,
+        "absorb_pool_regen": 0,
+        "absorb_reflect": 0.0,
+        "absorb_stun_chance": 0.0,
+        "absorb_timer_charge": 0.0,
+        "absorb_vuln_chance": 0.0,
+        "aoe_chance": 0.0,
+        "armor": 0,
+        "armor_pct": 0.0,
+        "armor_pool_mult": 0.0,
+        "atk": 13,
+        "atk_pct": 0.0,
+        "bleed_dmg_bonus": 0.0,
+        "bleed_on_hit_chance": 0.0,
+        "bless_armor_min": 0.0,
+        "bless_armor_pct": 0.0,
+        "bless_atk_min": 0.0,
+        "bless_atk_pct": 0.0,
+        "bless_max_hp_min": 0.0,
+        "bless_max_hp_pct": 0.0,
+        "block_chance": 0.2,
+        "block_regen": 0.2,
+        "bonus_vs_fast": 0.0,
+        "bonus_vs_full_hp": 0.0,
+        "bonus_vs_half_hp": 0.0,
+        "burn_dmg_bonus": 0.0,
+        "burn_immunity": 0.0,
+        "burn_on_hit_chance": 0.0,
+        "burn_on_hit_extra": 0,
+        "burn_start_chance": 0.0,
+        "burn_start_stacks": 0,
+        "burn_thorns_chance": 0.0,
+        "chain_hit_chance": 0.0,
+        "class_affinity": 0.0,
+        "cleanse_all_chance": 0.0,
+        "cleanse_bleed_chance": 0.0,
+        "cleanse_burn_chance": 0.0,
+        "cleanse_poison_chance": 0.0,
+        "counter_after_dodge_chance": 0.0,
+        "crit_chance": 0.05,
+        "crit_multiplier": 1.1,
+        "dmg_type": "physical",
+        "dmg_while_pool_intact": 0.0,
+        "dodge_chance": 0.0,
+        "dungeon_affinity": 0.0,
+        "enrage_on_hit_chance": 0.0,
+        "floor_heal_percent": 0.15,
+        "freeze_immunity": 0.0,
+        "freeze_on_hit_chance": 0.0,
+        "freeze_start_chance": 0.0,
+        "freeze_start_stacks": 0,
+        "freeze_thorns_chance": 0.0,
+        "frostburn_dmg": 0.0,
+        "hex_on_crit": 0,
+        "hex_stack_bonus": 0.0,
+        "hex_stack_per_level": 0.0,
+        "lifesteal": 0.0,
+        "luck": 0.0,
+        "magic_resist": 0.1,
+        "mana_power": 0.0,
+        "max_hp": 58,
+        "max_hp_pct": 0.0,
+        "max_mana": 0,
+        "multistrike_chance": 0.0,
+        "poison_damage_cut": 0.0,
+        "poison_dmg_bonus": 0.0,
+        "poison_stack_bonus": 0.0,
+        "potion_save_chance": 0.3,
+        "quad_strike_chance": 0.0,
+        "regen_heal_bonus": 0.0,
+        "regen_on_attack_chance": 0.0,
+        "regen_on_hurt_chance": 0.0,
+        "regen_start_stacks": 0,
+        "relic_atk_pct": 0.0,
+        "relic_max_hp_pct": 0.0,
+        "sleight_chance": 0.0,
+        "speed": 8.0,
+        "stun_dmg_bonus": 0.0,
+        "stun_immunity": 0.0,
+        "stun_on_hit_chance": 0.0,
+        "stun_resist": 0.0,
+        "stun_start_chance": 0.0,
+        "stun_start_stacks": 0,
+        "stun_thorns_chance": 0.0,
+        "tag_affinity": 0.0,
+        "thorns_damage": 0,
+        "trigger_after_dodge_chance": 0.0,
+        "triple_strike_chance": 0.0
+      },
+      "brews_potions": true,
+      "currency_icon": null,
+      "currency_name": "Gold",
+      "description": "Fights with no weapon. Brews potions after battles, and they break less often.",
+      "display_name": "Alchemist",
+      "frame_position": [
+        -41.0,
+        -39.0
+      ],
+      "frame_size": 300.0,
+      "hidden_name": false,
+      "icon_focus": [
+        0.5,
+        0.159999996423721
+      ],
+      "icon_zoom": 3.0,
+      "id": "brewer",
+      "innate_weapon_slots": 0,
+      "log_color": "(0.45, 0.82, 0.55, 1.0)",
+      "portrait": "res://sprites/characters/Alchemist Gignos A.png",
+      "subclasses": [],
+      "tagline": "",
+      "uses_bow": false,
+      "skill_tree_id": "alchemist"
+    },
+    {
+      "base_stats": {
+        "absorb_gain_atk": 0,
+        "absorb_heal": 0,
+        "absorb_pool_regen": 0,
+        "absorb_reflect": 0.0,
+        "absorb_stun_chance": 0.0,
+        "absorb_timer_charge": 0.0,
+        "absorb_vuln_chance": 0.0,
+        "aoe_chance": 0.0,
+        "armor": 6,
+        "armor_pct": 0.0,
+        "armor_pool_mult": 0.0,
+        "atk": 10,
+        "atk_pct": 0.0,
+        "bleed_dmg_bonus": 0.0,
+        "bleed_on_hit_chance": 0.0,
+        "bless_armor_min": 0.0,
+        "bless_armor_pct": 0.0,
+        "bless_atk_min": 0.0,
+        "bless_atk_pct": 0.0,
+        "bless_max_hp_min": 0.0,
+        "bless_max_hp_pct": 0.0,
+        "block_chance": 0.28,
+        "block_regen": 0.25,
+        "bonus_vs_fast": 0.0,
+        "bonus_vs_full_hp": 0.0,
+        "bonus_vs_half_hp": 0.0,
+        "burn_dmg_bonus": 0.0,
+        "burn_immunity": 0.0,
+        "burn_on_hit_chance": 0.0,
+        "burn_on_hit_extra": 0,
+        "burn_start_chance": 0.0,
+        "burn_start_stacks": 0,
+        "burn_thorns_chance": 0.0,
+        "chain_hit_chance": 0.0,
+        "class_affinity": 0.0,
+        "cleanse_all_chance": 0.0,
+        "cleanse_bleed_chance": 0.0,
+        "cleanse_burn_chance": 0.0,
+        "cleanse_poison_chance": 0.0,
+        "counter_after_dodge_chance": 0.0,
+        "crit_chance": 0.0,
+        "crit_multiplier": 1.1,
+        "dmg_type": "physical",
+        "dmg_while_pool_intact": 0.0,
+        "dodge_chance": 0.0,
+        "dungeon_affinity": 0.0,
+        "enrage_on_hit_chance": 0.0,
+        "floor_heal_percent": 0.15,
+        "freeze_immunity": 0.0,
+        "freeze_on_hit_chance": 0.0,
+        "freeze_start_chance": 0.0,
+        "freeze_start_stacks": 0,
+        "freeze_thorns_chance": 0.0,
+        "frostburn_dmg": 0.0,
+        "hex_on_crit": 0,
+        "hex_stack_bonus": 0.0,
+        "hex_stack_per_level": 0.0,
+        "lifesteal": 0.0,
+        "luck": 0.0,
+        "magic_resist": 0.08,
+        "mana_power": 0.0,
+        "max_hp": 56,
+        "max_hp_pct": 0.0,
+        "max_mana": 0,
+        "multistrike_chance": 0.0,
+        "poison_damage_cut": 0.0,
+        "poison_dmg_bonus": 0.0,
+        "poison_stack_bonus": 0.0,
+        "potion_save_chance": 0.0,
+        "quad_strike_chance": 0.0,
+        "regen_heal_bonus": 0.0,
+        "regen_on_attack_chance": 0.0,
+        "regen_on_hurt_chance": 0.0,
+        "regen_start_stacks": 0,
+        "relic_atk_pct": 0.0,
+        "relic_max_hp_pct": 0.0,
+        "sleight_chance": 0.0,
+        "speed": 7.0,
+        "stun_dmg_bonus": 0.0,
+        "stun_immunity": 0.0,
+        "stun_on_hit_chance": 0.0,
+        "stun_resist": 0.0,
+        "stun_start_chance": 0.0,
+        "stun_start_stacks": 0,
+        "stun_thorns_chance": 0.0,
+        "tag_affinity": 0.0,
+        "tag_affinity_tags": [
+          "holy"
+        ],
+        "thorns_damage": 0,
+        "trigger_after_dodge_chance": 0.0,
+        "triple_strike_chance": 0.0
+      },
+      "brews_potions": false,
+      "currency_icon": null,
+      "currency_name": "Gold",
+      "description": "The sturdiest start, with the most Block. A slow swing, and a tree of healing and Thorns.",
+      "display_name": "Paladin",
+      "frame_position": [
+        -41.0,
+        -6.0
+      ],
+      "frame_size": 300.0,
+      "hidden_name": false,
+      "icon_focus": [
+        0.5,
+        0.159999996423721
+      ],
+      "icon_zoom": 3.0,
+      "id": "crusader",
+      "innate_weapon_slots": 1,
+      "log_color": "(0.95, 0.85, 0.5, 1.0)",
+      "portrait": "res://sprites/characters/Paladin.png",
+      "subclasses": [],
+      "tagline": "",
+      "uses_bow": false,
+      "skill_tree_id": "paladin"
+    },
+    {
+      "base_stats": {
+        "absorb_gain_atk": 0,
+        "absorb_heal": 0,
+        "absorb_pool_regen": 0,
+        "absorb_reflect": 0.0,
+        "absorb_stun_chance": 0.0,
+        "absorb_timer_charge": 0.0,
+        "absorb_vuln_chance": 0.0,
+        "aoe_chance": 0.0,
+        "armor": 0,
+        "armor_pct": 0.0,
+        "armor_pool_mult": 0.0,
+        "atk": 11,
+        "atk_pct": 0.0,
+        "bleed_dmg_bonus": 0.0,
+        "bleed_on_hit_chance": 0.0,
+        "bless_armor_min": 0.0,
+        "bless_armor_pct": 0.0,
+        "bless_atk_min": 0.0,
+        "bless_atk_pct": 0.0,
+        "bless_max_hp_min": 0.0,
+        "bless_max_hp_pct": 0.0,
+        "block_chance": 0.15,
+        "block_regen": 0.2,
+        "bonus_vs_fast": 0.0,
+        "bonus_vs_full_hp": 0.0,
+        "bonus_vs_half_hp": 0.0,
+        "burn_dmg_bonus": 0.0,
+        "burn_immunity": 0.0,
+        "burn_on_hit_chance": 0.0,
+        "burn_on_hit_extra": 0,
+        "burn_start_chance": 0.0,
+        "burn_start_stacks": 0,
+        "burn_thorns_chance": 0.0,
+        "chain_hit_chance": 0.0,
+        "class_affinity": 0.0,
+        "cleanse_all_chance": 0.0,
+        "cleanse_bleed_chance": 0.0,
+        "cleanse_burn_chance": 0.0,
+        "cleanse_poison_chance": 0.0,
+        "counter_after_dodge_chance": 0.0,
+        "crit_chance": 0.0,
+        "crit_multiplier": 1.1,
+        "dmg_type": "magic",
+        "dmg_while_pool_intact": 0.0,
+        "dodge_chance": 0.0,
+        "dungeon_affinity": 0.0,
+        "enrage_on_hit_chance": 0.0,
+        "floor_heal_percent": 0.15,
+        "freeze_immunity": 0.0,
+        "freeze_on_hit_chance": 0.0,
+        "freeze_start_chance": 0.0,
+        "freeze_start_stacks": 0,
+        "freeze_thorns_chance": 0.0,
+        "frostburn_dmg": 0.0,
+        "hex_on_crit": 0,
+        "hex_stack_bonus": 0.0,
+        "hex_stack_per_level": 0.0,
+        "lifesteal": 0.0,
+        "luck": 0.0,
+        "magic_resist": 0.12,
+        "mana_power": 0.0,
+        "max_hp": 54,
+        "max_hp_pct": 0.0,
+        "max_mana": 0,
+        "multistrike_chance": 0.0,
+        "poison_damage_cut": 0.0,
+        "poison_dmg_bonus": 0.0,
+        "poison_stack_bonus": 0.0,
+        "potion_save_chance": 0.0,
+        "quad_strike_chance": 0.0,
+        "regen_heal_bonus": 0.0,
+        "regen_on_attack_chance": 0.0,
+        "regen_on_hurt_chance": 0.0,
+        "regen_start_stacks": 0,
+        "relic_atk_pct": 0.0,
+        "relic_max_hp_pct": 0.0,
+        "sleight_chance": 0.0,
+        "speed": 7.0,
+        "stun_dmg_bonus": 0.0,
+        "stun_immunity": 0.0,
+        "stun_on_hit_chance": 0.0,
+        "stun_resist": 0.0,
+        "stun_start_chance": 0.0,
+        "stun_start_stacks": 0,
+        "stun_thorns_chance": 0.0,
+        "tag_affinity": 0.0,
+        "tag_affinity_tags": [
+          "holy",
+          "arcane"
+        ],
+        "thorns_damage": 0,
+        "trigger_after_dodge_chance": 0.0,
+        "triple_strike_chance": 0.0
+      },
+      "brews_potions": false,
+      "currency_icon": null,
+      "currency_name": "Gold",
+      "description": "The Void's own sovereign, crowned in holy fire and old runes. His magic ignores Block, and holy and arcane gear serve him best.",
+      "display_name": "The King",
+      "frame_position": [
+        -6.0,
+        -2.0
+      ],
+      "frame_size": 300.0,
+      "hidden_name": true,
+      "icon_focus": [
+        0.5,
+        0.159999996423721
+      ],
+      "icon_zoom": 3.0,
+      "id": "king",
+      "innate_weapon_slots": 1,
+      "log_color": "(0.85, 0.78, 1.0, 1.0)",
+      "portrait": "res://sprites/characters/Great Wizard D.png",
+      "subclasses": [],
+      "tagline": "",
+      "uses_bow": false,
+      "skill_tree_id": "king"
+    },
+    {
+      "base_stats": {
+        "absorb_gain_atk": 0,
+        "absorb_heal": 0,
+        "absorb_pool_regen": 0,
+        "absorb_reflect": 0.0,
+        "absorb_stun_chance": 0.0,
+        "absorb_timer_charge": 0.0,
+        "absorb_vuln_chance": 0.0,
+        "aoe_chance": 0.0,
+        "armor": 0,
+        "armor_pct": 0.0,
+        "armor_pool_mult": 0.0,
+        "atk": 12,
+        "atk_pct": 0.0,
+        "bleed_dmg_bonus": 0.0,
+        "bleed_on_hit_chance": 0.0,
+        "bless_armor_min": 0.0,
+        "bless_armor_pct": 0.0,
+        "bless_atk_min": 0.0,
+        "bless_atk_pct": 0.0,
+        "bless_max_hp_min": 0.0,
+        "bless_max_hp_pct": 0.0,
+        "block_chance": 0.15,
+        "block_regen": 0.2,
+        "bonus_vs_fast": 0.0,
+        "bonus_vs_full_hp": 0.0,
+        "bonus_vs_half_hp": 0.0,
+        "burn_dmg_bonus": 0.0,
+        "burn_immunity": 0.0,
+        "burn_on_hit_chance": 0.0,
+        "burn_on_hit_extra": 0,
+        "burn_start_chance": 0.0,
+        "burn_start_stacks": 0,
+        "burn_thorns_chance": 0.0,
+        "chain_hit_chance": 0.0,
+        "class_affinity": 0.0,
+        "cleanse_all_chance": 0.0,
+        "cleanse_bleed_chance": 0.0,
+        "cleanse_burn_chance": 0.0,
+        "cleanse_poison_chance": 0.0,
+        "counter_after_dodge_chance": 0.0,
+        "crit_chance": 0.0,
+        "crit_multiplier": 1.1,
+        "dmg_type": "magic",
+        "dmg_while_pool_intact": 0.0,
+        "dodge_chance": 0.0,
+        "dungeon_affinity": 0.0,
+        "enrage_on_hit_chance": 0.0,
+        "floor_heal_percent": 0.15,
+        "freeze_immunity": 0.0,
+        "freeze_on_hit_chance": 0.0,
+        "freeze_start_chance": 0.0,
+        "freeze_start_stacks": 0,
+        "freeze_thorns_chance": 0.0,
+        "frostburn_dmg": 0.0,
+        "hex_on_crit": 0,
+        "hex_stack_bonus": 0.0,
+        "hex_stack_per_level": 0.0,
+        "lifesteal": 0.0,
+        "luck": 0.0,
+        "magic_resist": 0.0,
+        "mana_power": 0.0,
+        "max_hp": 34,
+        "max_hp_pct": 0.0,
+        "max_mana": 0,
+        "multistrike_chance": 0.05,
+        "poison_damage_cut": 0.0,
+        "poison_dmg_bonus": 0.0,
+        "poison_stack_bonus": 0.0,
+        "potion_save_chance": 0.0,
+        "quad_strike_chance": 0.0,
+        "regen_heal_bonus": 0.0,
+        "regen_on_attack_chance": 0.0,
+        "regen_on_hurt_chance": 0.0,
+        "regen_start_stacks": 0,
+        "relic_atk_pct": 0.0,
+        "relic_max_hp_pct": 0.0,
+        "sleight_chance": 0.0,
+        "speed": 8.0,
+        "stun_dmg_bonus": 0.0,
+        "stun_immunity": 0.0,
+        "stun_on_hit_chance": 0.0,
+        "stun_resist": 0.0,
+        "stun_start_chance": 0.0,
+        "stun_start_stacks": 0,
+        "stun_thorns_chance": 0.0,
+        "tag_affinity": 0.0,
+        "thorns_damage": 0,
+        "trigger_after_dodge_chance": 0.0,
+        "triple_strike_chance": 0.0
+      },
+      "brews_potions": false,
+      "currency_icon": null,
+      "currency_name": "Gold",
+      "description": "Fragile but hits hard with magic that ignores Block. Pick a school: Lightning, Frost or Fire.",
+      "display_name": "Mage",
+      "frame_position": [
+        -304.0,
+        -112.0
+      ],
+      "frame_size": 830.0,
+      "hidden_name": false,
+      "icon_focus": [
+        0.550000011920929,
+        0.180000007152557
+      ],
+      "icon_zoom": 3.0,
+      "id": "mage",
+      "innate_weapon_slots": 1,
+      "log_color": "(0.74, 0.52, 1.0, 1.0)",
+      "portrait": "res://sprites/characters/High Wizard.png",
+      "subclasses": [
+        {
+          "display_name": "Lightning",
+          "icon": "res://sprites/icons/thunder.png",
+          "id": "lightning",
+          "skill_tree_id": "lightning"
+        },
+        {
+          "display_name": "Frost",
+          "icon": "res://sprites/icons/snow.png",
+          "id": "frost",
+          "skill_tree_id": "frost"
+        },
+        {
+          "display_name": "Fire",
+          "icon": "res://sprites/icons/fire.png",
+          "id": "fire",
+          "skill_tree_id": "fire"
+        }
+      ],
+      "tagline": "",
+      "uses_bow": false,
+      "skill_tree_id": "mage"
+    },
+    {
+      "base_stats": {
+        "absorb_gain_atk": 0,
+        "absorb_heal": 0,
+        "absorb_pool_regen": 0,
+        "absorb_reflect": 0.0,
+        "absorb_stun_chance": 0.0,
+        "absorb_timer_charge": 0.0,
+        "absorb_vuln_chance": 0.0,
+        "aoe_chance": 0.0,
+        "armor": 0,
+        "armor_pct": 0.0,
+        "armor_pool_mult": 0.0,
+        "atk": 16,
+        "atk_pct": 0.0,
+        "bleed_dmg_bonus": 0.0,
+        "bleed_on_hit_chance": 0.0,
+        "bless_armor_min": 0.0,
+        "bless_armor_pct": 0.0,
+        "bless_atk_min": 0.0,
+        "bless_atk_pct": 0.0,
+        "bless_max_hp_min": 0.0,
+        "bless_max_hp_pct": 0.0,
+        "block_chance": 0.2,
+        "block_regen": 0.2,
+        "bonus_vs_fast": 0.0,
+        "bonus_vs_full_hp": 0.0,
+        "bonus_vs_half_hp": 0.0,
+        "burn_dmg_bonus": 0.0,
+        "burn_immunity": 0.0,
+        "burn_on_hit_chance": 0.0,
+        "burn_on_hit_extra": 0,
+        "burn_start_chance": 0.0,
+        "burn_start_stacks": 0,
+        "burn_thorns_chance": 0.0,
+        "chain_hit_chance": 0.0,
+        "class_affinity": 0.0,
+        "cleanse_all_chance": 0.0,
+        "cleanse_bleed_chance": 0.0,
+        "cleanse_burn_chance": 0.0,
+        "cleanse_poison_chance": 0.0,
+        "counter_after_dodge_chance": 0.0,
+        "crit_chance": 0.05,
+        "crit_multiplier": 1.1,
+        "dmg_type": "physical",
+        "dmg_while_pool_intact": 0.0,
+        "dodge_chance": 0.0,
+        "dungeon_affinity": 0.0,
+        "enrage_on_hit_chance": 0.0,
+        "floor_heal_percent": 0.15,
+        "freeze_immunity": 0.0,
+        "freeze_on_hit_chance": 0.0,
+        "freeze_start_chance": 0.0,
+        "freeze_start_stacks": 0,
+        "freeze_thorns_chance": 0.0,
+        "frostburn_dmg": 0.0,
+        "hex_on_crit": 0,
+        "hex_stack_bonus": 0.0,
+        "hex_stack_per_level": 0.0,
+        "lifesteal": 0.0,
+        "luck": 0.0,
+        "magic_resist": 0.16,
+        "mana_power": 0.0,
+        "max_hp": 62,
+        "max_hp_pct": 0.0,
+        "max_mana": 0,
+        "multistrike_chance": 0.0,
+        "poison_damage_cut": 0.0,
+        "poison_dmg_bonus": 0.0,
+        "poison_stack_bonus": 0.0,
+        "potion_save_chance": 0.0,
+        "quad_strike_chance": 0.0,
+        "regen_heal_bonus": 0.0,
+        "regen_on_attack_chance": 0.0,
+        "regen_on_hurt_chance": 0.0,
+        "regen_start_stacks": 0,
+        "relic_atk_pct": 0.0,
+        "relic_max_hp_pct": 0.0,
+        "sleight_chance": 0.0,
+        "speed": 8.0,
+        "stun_dmg_bonus": 0.0,
+        "stun_immunity": 0.0,
+        "stun_on_hit_chance": 0.0,
+        "stun_resist": 0.0,
+        "stun_start_chance": 0.0,
+        "stun_start_stacks": 0,
+        "stun_thorns_chance": 0.0,
+        "tag_affinity": 0.0,
+        "thorns_damage": 0,
+        "trigger_after_dodge_chance": 0.0,
+        "triple_strike_chance": 0.0
+      },
+      "brews_potions": false,
+      "currency_icon": null,
+      "currency_name": "Gold",
+      "description": "Fights unarmed, so no weapons. Dmg grows every level, and magic hits softer.",
+      "display_name": "Monk",
+      "frame_position": [
+        -70.0,
+        -20.0
+      ],
+      "frame_size": 520.0,
+      "hidden_name": false,
+      "icon_focus": [
+        0.5,
+        0.159999996423721
+      ],
+      "icon_zoom": 3.0,
+      "id": "monk",
+      "innate_weapon_slots": 0,
+      "log_color": "(0.72, 0.55, 0.9, 1.0)",
+      "portrait": "res://sprites/characters/Monk.png",
+      "subclasses": [],
+      "tagline": "",
+      "uses_bow": false,
+      "skill_tree_id": "monk"
+    },
+    {
+      "base_stats": {
+        "absorb_gain_atk": 0,
+        "absorb_heal": 0,
+        "absorb_pool_regen": 0,
+        "absorb_reflect": 0.0,
+        "absorb_stun_chance": 0.0,
+        "absorb_timer_charge": 0.0,
+        "absorb_vuln_chance": 0.0,
+        "aoe_chance": 0.0,
+        "armor": 2,
+        "armor_pct": 0.0,
+        "armor_pool_mult": 0.0,
+        "atk": 11,
+        "atk_pct": 0.0,
+        "bleed_dmg_bonus": 0.0,
+        "bleed_on_hit_chance": 0.0,
+        "bless_armor_min": 0.0,
+        "bless_armor_pct": 0.0,
+        "bless_atk_min": 0.0,
+        "bless_atk_pct": 0.0,
+        "bless_max_hp_min": 0.0,
+        "bless_max_hp_pct": 0.0,
+        "block_chance": 0.15,
+        "block_regen": 0.2,
+        "bonus_vs_fast": 0.0,
+        "bonus_vs_full_hp": 0.0,
+        "bonus_vs_half_hp": 0.0,
+        "burn_dmg_bonus": 0.0,
+        "burn_immunity": 0.0,
+        "burn_on_hit_chance": 0.0,
+        "burn_on_hit_extra": 0,
+        "burn_start_chance": 0.0,
+        "burn_start_stacks": 0,
+        "burn_thorns_chance": 0.0,
+        "chain_hit_chance": 0.0,
+        "class_affinity": 0.0,
+        "cleanse_all_chance": 0.0,
+        "cleanse_bleed_chance": 0.0,
+        "cleanse_burn_chance": 0.0,
+        "cleanse_poison_chance": 0.0,
+        "counter_after_dodge_chance": 0.0,
+        "crit_chance": 0.03,
+        "crit_multiplier": 1.1,
+        "dmg_type": "physical",
+        "dmg_while_pool_intact": 0.0,
+        "dodge_chance": 0.03,
+        "dungeon_affinity": 0.0,
+        "enrage_on_hit_chance": 0.0,
+        "floor_heal_percent": 0.15,
+        "freeze_immunity": 0.0,
+        "freeze_on_hit_chance": 0.0,
+        "freeze_start_chance": 0.0,
+        "freeze_start_stacks": 0,
+        "freeze_thorns_chance": 0.0,
+        "frostburn_dmg": 0.0,
+        "hex_on_crit": 0,
+        "hex_stack_bonus": 0.0,
+        "hex_stack_per_level": 0.0,
+        "lifesteal": 0.0,
+        "luck": 0.0,
+        "magic_resist": 0.05,
+        "mana_power": 0.0,
+        "max_hp": 50,
+        "max_hp_pct": 0.0,
+        "max_mana": 0,
+        "multistrike_chance": 0.0,
+        "poison_damage_cut": 0.0,
+        "poison_dmg_bonus": 0.0,
+        "poison_stack_bonus": 0.0,
+        "potion_save_chance": 0.0,
+        "quad_strike_chance": 0.0,
+        "regen_heal_bonus": 0.0,
+        "regen_on_attack_chance": 0.0,
+        "regen_on_hurt_chance": 0.0,
+        "regen_start_stacks": 0,
+        "relic_atk_pct": 0.0,
+        "relic_max_hp_pct": 0.0,
+        "sleight_chance": 0.0,
+        "speed": 8.0,
+        "stun_dmg_bonus": 0.0,
+        "stun_immunity": 0.0,
+        "stun_on_hit_chance": 0.0,
+        "stun_resist": 0.0,
+        "stun_start_chance": 0.0,
+        "stun_start_stacks": 0,
+        "stun_thorns_chance": 0.0,
+        "tag_affinity": 0.0,
+        "tag_affinity_tags": [
+          "poison"
+        ],
+        "thorns_damage": 0,
+        "trigger_after_dodge_chance": 0.0,
+        "triple_strike_chance": 0.0
+      },
+      "brews_potions": false,
+      "currency_icon": null,
+      "currency_name": "Gold",
+      "description": "A Halloween guest, free until November 30. Burns and terrifies, and haunted gear drops for him alone.",
+      "display_name": "Pumpkin Head",
+      "frame_position": [
+        -93.0,
+        -8.0
+      ],
+      "frame_size": 387.0,
+      "hidden_name": false,
+      "icon_focus": [
+        0.479999989271164,
+        0.159999996423721
+      ],
+      "icon_zoom": 3.0,
+      "id": "pumpkin",
+      "innate_weapon_slots": 1,
+      "log_color": "(1.0, 0.6, 0.15, 1.0)",
+      "portrait": "res://sprites/characters/Pumpkin Head.png",
+      "subclasses": [],
+      "tagline": "",
+      "uses_bow": false,
+      "skill_tree_id": "pumpkin"
+    },
+    {
+      "base_stats": {
+        "absorb_gain_atk": 0,
+        "absorb_heal": 0,
+        "absorb_pool_regen": 0,
+        "absorb_reflect": 0.0,
+        "absorb_stun_chance": 0.0,
+        "absorb_timer_charge": 0.0,
+        "absorb_vuln_chance": 0.0,
+        "aoe_chance": 0.0,
+        "armor": 0,
+        "armor_pct": 0.0,
+        "armor_pool_mult": 0.0,
+        "atk": 10,
+        "atk_pct": 0.0,
+        "bleed_dmg_bonus": 0.0,
+        "bleed_on_hit_chance": 0.0,
+        "bless_armor_min": 0.0,
+        "bless_armor_pct": 0.0,
+        "bless_atk_min": 0.0,
+        "bless_atk_pct": 0.0,
+        "bless_max_hp_min": 0.0,
+        "bless_max_hp_pct": 0.0,
+        "block_chance": 0.15,
+        "block_regen": 0.2,
+        "bonus_vs_fast": 0.0,
+        "bonus_vs_full_hp": 0.0,
+        "bonus_vs_half_hp": 0.0,
+        "burn_dmg_bonus": 0.0,
+        "burn_immunity": 0.0,
+        "burn_on_hit_chance": 0.0,
+        "burn_on_hit_extra": 0,
+        "burn_start_chance": 0.0,
+        "burn_start_stacks": 0,
+        "burn_thorns_chance": 0.0,
+        "chain_hit_chance": 0.0,
+        "class_affinity": 0.0,
+        "cleanse_all_chance": 0.0,
+        "cleanse_bleed_chance": 0.0,
+        "cleanse_burn_chance": 0.0,
+        "cleanse_poison_chance": 0.0,
+        "counter_after_dodge_chance": 0.0,
+        "crit_chance": 0.0,
+        "crit_multiplier": 1.1,
+        "dmg_type": "physical",
+        "dmg_while_pool_intact": 0.0,
+        "dodge_chance": 0.0,
+        "dungeon_affinity": 0.0,
+        "enrage_on_hit_chance": 0.0,
+        "floor_heal_percent": 0.15,
+        "freeze_immunity": 0.0,
+        "freeze_on_hit_chance": 0.0,
+        "freeze_start_chance": 0.0,
+        "freeze_start_stacks": 0,
+        "freeze_thorns_chance": 0.0,
+        "frostburn_dmg": 0.0,
+        "hex_on_crit": 0,
+        "hex_stack_bonus": 0.0,
+        "hex_stack_per_level": 0.0,
+        "lifesteal": 0.0,
+        "luck": 0.0,
+        "magic_resist": 0.0,
+        "mana_power": 0.0,
+        "max_hp": 46,
+        "max_hp_pct": 0.0,
+        "max_mana": 0,
+        "multistrike_chance": 0.08,
+        "poison_damage_cut": 0.0,
+        "poison_dmg_bonus": 0.0,
+        "poison_stack_bonus": 0.0,
+        "potion_save_chance": 0.0,
+        "quad_strike_chance": 0.0,
+        "regen_heal_bonus": 0.0,
+        "regen_on_attack_chance": 0.0,
+        "regen_on_hurt_chance": 0.0,
+        "regen_start_stacks": 0,
+        "relic_atk_pct": 0.0,
+        "relic_max_hp_pct": 0.0,
+        "sleight_chance": 0.0,
+        "speed": 8.0,
+        "stun_dmg_bonus": 0.0,
+        "stun_immunity": 0.0,
+        "stun_on_hit_chance": 0.0,
+        "stun_resist": 0.0,
+        "stun_start_chance": 0.0,
+        "stun_start_stacks": 0,
+        "stun_thorns_chance": 0.0,
+        "tag_affinity": 0.0,
+        "thorns_damage": 0,
+        "trigger_after_dodge_chance": 0.0,
+        "triple_strike_chance": 0.0
+      },
+      "brews_potions": false,
+      "currency_icon": null,
+      "currency_name": "Gold",
+      "description": "Wields two weapons at once and starts with Multi Trigger.",
+      "display_name": "Rogue",
+      "frame_position": [
+        -105.0,
+        -8.0
+      ],
+      "frame_size": 450.0,
+      "hidden_name": false,
+      "icon_focus": [
+        0.540000021457672,
+        0.200000002980232
+      ],
+      "icon_zoom": 3.0,
+      "id": "rogue",
+      "innate_weapon_slots": 2,
+      "log_color": "(0.45, 0.85, 0.55, 1.0)",
+      "portrait": "res://sprites/characters/Rogue.png",
+      "subclasses": [],
+      "tagline": "",
+      "uses_bow": false,
+      "skill_tree_id": "rogue"
+    },
+    {
+      "base_stats": {
+        "absorb_gain_atk": 0,
+        "absorb_heal": 0,
+        "absorb_pool_regen": 0,
+        "absorb_reflect": 0.0,
+        "absorb_stun_chance": 0.0,
+        "absorb_timer_charge": 0.0,
+        "absorb_vuln_chance": 0.0,
+        "aoe_chance": 0.0,
+        "armor": 5,
+        "armor_pct": 0.0,
+        "armor_pool_mult": 0.0,
+        "atk": 11,
+        "atk_pct": 0.0,
+        "bleed_dmg_bonus": 0.0,
+        "bleed_on_hit_chance": 0.0,
+        "bless_armor_min": 0.0,
+        "bless_armor_pct": 0.0,
+        "bless_atk_min": 0.0,
+        "bless_atk_pct": 0.0,
+        "bless_max_hp_min": 0.0,
+        "bless_max_hp_pct": 0.0,
+        "block_chance": 0.25,
+        "block_regen": 0.25,
+        "bonus_vs_fast": 0.0,
+        "bonus_vs_full_hp": 0.0,
+        "bonus_vs_half_hp": 0.0,
+        "burn_dmg_bonus": 0.0,
+        "burn_immunity": 0.0,
+        "burn_on_hit_chance": 0.0,
+        "burn_on_hit_extra": 0,
+        "burn_start_chance": 0.0,
+        "burn_start_stacks": 0,
+        "burn_thorns_chance": 0.0,
+        "chain_hit_chance": 0.0,
+        "class_affinity": 0.0,
+        "cleanse_all_chance": 0.0,
+        "cleanse_bleed_chance": 0.0,
+        "cleanse_burn_chance": 0.0,
+        "cleanse_poison_chance": 0.0,
+        "counter_after_dodge_chance": 0.0,
+        "crit_chance": 0.0,
+        "crit_multiplier": 1.1,
+        "dmg_type": "physical",
+        "dmg_while_pool_intact": 0.0,
+        "dodge_chance": 0.0,
+        "dungeon_affinity": 0.0,
+        "enrage_on_hit_chance": 0.0,
+        "floor_heal_percent": 0.15,
+        "freeze_immunity": 0.0,
+        "freeze_on_hit_chance": 0.0,
+        "freeze_start_chance": 0.0,
+        "freeze_start_stacks": 0,
+        "freeze_thorns_chance": 0.0,
+        "frostburn_dmg": 0.0,
+        "hex_on_crit": 0,
+        "hex_stack_bonus": 0.0,
+        "hex_stack_per_level": 0.0,
+        "lifesteal": 0.0,
+        "luck": 0.0,
+        "magic_resist": 0.0,
+        "mana_power": 0.0,
+        "max_hp": 50,
+        "max_hp_pct": 0.0,
+        "max_mana": 0,
+        "multistrike_chance": 0.0,
+        "poison_damage_cut": 0.0,
+        "poison_dmg_bonus": 0.0,
+        "poison_stack_bonus": 0.0,
+        "potion_save_chance": 0.0,
+        "quad_strike_chance": 0.0,
+        "regen_heal_bonus": 0.0,
+        "regen_on_attack_chance": 0.0,
+        "regen_on_hurt_chance": 0.0,
+        "regen_start_stacks": 0,
+        "relic_atk_pct": 0.0,
+        "relic_max_hp_pct": 0.0,
+        "sleight_chance": 0.0,
+        "speed": 8.0,
+        "stun_dmg_bonus": 0.0,
+        "stun_immunity": 0.0,
+        "stun_on_hit_chance": 0.0,
+        "stun_resist": 0.0,
+        "stun_start_chance": 0.0,
+        "stun_start_stacks": 0,
+        "stun_thorns_chance": 0.0,
+        "tag_affinity": 0.0,
+        "thorns_damage": 0,
+        "trigger_after_dodge_chance": 0.0,
+        "triple_strike_chance": 0.0
+      },
+      "brews_potions": false,
+      "currency_icon": null,
+      "currency_name": "Gold",
+      "description": "Steady and hard to break. Blocks often and refills Block fast.",
+      "display_name": "Joshua",
+      "frame_position": [
+        -96.0,
+        -1.0
+      ],
+      "frame_size": 380.0,
+      "hidden_name": false,
+      "icon_focus": [
+        0.5,
+        0.140000000596046
+      ],
+      "icon_zoom": 3.0,
+      "id": "warrior",
+      "innate_weapon_slots": 1,
+      "log_color": "(0.4, 0.68, 1.0, 1.0)",
+      "portrait": "res://sprites/characters/Temple Knight.png",
+      "subclasses": [],
+      "tagline": "",
+      "uses_bow": false,
+      "skill_tree_id": "warrior"
+    }
+  ],
+  "roguelite_characters": [
+    {
+      "id": "flame_knight",
+      "retired": true,
+      "display_name": "Flame Knight",
+      "description": "A crusader wreathed in embers.",
+      "base": {
+        "max_hp": 444,
+        "atk": 16,
+        "armor": 6,
+        "speed": 10,
+        "magic_resist": 0.1,
+        "block_chance": 0.3
+      },
+      "start_gold": 240,
+      "affinity_tags": [
+        "fire",
+        "earth"
+      ],
+      "start_relics": [
+        "forge_ember"
+      ],
+      "portrait": "res://sprites/characters/The Black Hand F.png",
+      "frame_position": [
+        -41,
+        -6
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "ember_signet"
+      ]
+    },
+    {
+      "id": "fire_angel",
+      "display_name": "Fire Angel",
+      "description": "A radiant zealot who burns foes with holy fire.",
+      "base": {
+        "max_hp": 412,
+        "atk": 14,
+        "armor": 0,
+        "speed": 11,
+        "dmg_type": "magic",
+        "block_chance": 0.2
+      },
+      "start_gold": 200,
+      "affinity_tags": [
+        "holy",
+        "fire"
+      ],
+      "start_relics": [
+        "sacred_flame"
+      ],
+      "portrait": "res://sprites/characters/Angel.png",
+      "frame_position": [
+        -41,
+        -6
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "halo_cinder"
+      ]
+    },
+    {
+      "id": "gutter_rat",
+      "display_name": "Thief",
+      "description": "A sewer-born survivor who scrapes up gold everywhere.",
+      "base": {
+        "max_hp": 378,
+        "atk": 14,
+        "armor": 0,
+        "speed": 13,
+        "magic_resist": 0.1,
+        "block_chance": 0.15
+      },
+      "start_gold": 320,
+      "affinity_tags": [
+        "poison",
+        "arcane"
+      ],
+      "start_relics": [
+        "gutter_purse"
+      ],
+      "portrait": "res://sprites/characters/Thief G.png",
+      "frame_position": [
+        -41,
+        -6
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "midas_coin"
+      ]
+    },
+    {
+      "id": "stormcaller",
+      "retired": true,
+      "display_name": "Stormcaller",
+      "description": "A conduit for the storm. Every strike lands as raw lightning.",
+      "base": {
+        "max_hp": 412,
+        "atk": 15,
+        "armor": 0,
+        "speed": 12,
+        "dmg_type": "magic",
+        "block_chance": 0.2
+      },
+      "start_gold": 180,
+      "affinity_tags": [
+        "lightning",
+        "arcane"
+      ],
+      "start_relics": [
+        "storm_feather"
+      ],
+      "portrait": "res://sprites/characters/Sorceress.png",
+      "frame_position": [
+        -41,
+        -6
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "storm_bead"
+      ]
+    },
+    {
+      "id": "gravewarden",
+      "retired": true,
+      "display_name": "Gravewarden",
+      "description": "A keeper of the cold below who kills with the grave's chill.",
+      "base": {
+        "max_hp": 492,
+        "atk": 9,
+        "armor": 9,
+        "speed": 8,
+        "dmg_type": "magic",
+        "block_chance": 0.3
+      },
+      "start_gold": 220,
+      "affinity_tags": [
+        "poison",
+        "holy"
+      ],
+      "start_relics": [
+        "heartstone"
+      ],
+      "portrait": "res://sprites/characters/High Necromancer.png",
+      "frame_position": [
+        -41,
+        -6
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "gravefrost_locket"
+      ]
+    },
+    {
+      "id": "wildheart",
+      "retired": true,
+      "display_name": "Wildheart",
+      "description": "A druid of tooth and thorn.",
+      "base": {
+        "max_hp": 398,
+        "atk": 16,
+        "armor": 3,
+        "speed": 11,
+        "magic_resist": 0.1,
+        "block_chance": 0.25
+      },
+      "start_gold": 260,
+      "affinity_tags": [
+        "earth",
+        "beast"
+      ],
+      "start_relics": [
+        "bulwark_stone"
+      ],
+      "portrait": "res://sprites/characters/City Elf A.png",
+      "frame_position": [
+        -41,
+        -6
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "wildroot_fang"
+      ]
+    },
+    {
+      "id": "gale_dancer",
+      "retired": true,
+      "display_name": "Gale Dancer",
+      "description": "A duelist who fights on the wind.",
+      "base": {
+        "max_hp": 378,
+        "atk": 18,
+        "armor": 0,
+        "speed": 14,
+        "magic_resist": 0.1,
+        "block_chance": 0.15
+      },
+      "start_gold": 220,
+      "affinity_tags": [
+        "lightning",
+        "beast"
+      ],
+      "start_relics": [
+        "gale_silk"
+      ],
+      "portrait": "res://sprites/characters/Fuujin.png",
+      "frame_position": [
+        -41,
+        -6
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "zephyr_ribbon"
+      ]
+    },
+    {
+      "id": "blood_countess",
+      "retired": true,
+      "display_name": "Blood Countess",
+      "description": "A noble who feeds on the fight.",
+      "base": {
+        "max_hp": 412,
+        "atk": 15,
+        "armor": 2,
+        "speed": 10,
+        "magic_resist": 0.1,
+        "block_chance": 0.2
+      },
+      "start_gold": 200,
+      "affinity_tags": [
+        "arcane"
+      ],
+      "start_relics": [
+        "blood_chalice"
+      ],
+      "portrait": "res://sprites/characters/Dark Priestess.png",
+      "frame_position": [
+        -41,
+        -6
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "countess_goblet"
+      ]
+    },
+    {
+      "id": "wyrmblood",
+      "display_name": "Wyrmblood",
+      "description": "A half-dragon with a furnace heart.",
+      "base": {
+        "max_hp": 474,
+        "atk": 17,
+        "armor": 4,
+        "speed": 10,
+        "magic_resist": 0.1,
+        "block_chance": 0.25
+      },
+      "start_gold": 220,
+      "affinity_tags": [
+        "fire",
+        "beast"
+      ],
+      "start_relics": [
+        "wyrm_ember"
+      ],
+      "portrait": "res://sprites/characters/Dragoon.png",
+      "frame_position": [
+        -41,
+        -6
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "wyrm_scale"
+      ]
+    },
+    {
+      "id": "ironclad",
+      "retired": true,
+      "display_name": "Ironclad",
+      "description": "A living bulwark of plate and stone.",
+      "base": {
+        "max_hp": 498,
+        "atk": 11,
+        "armor": 12,
+        "speed": 9,
+        "magic_resist": 0.1,
+        "block_chance": 0.35
+      },
+      "start_gold": 240,
+      "affinity_tags": [
+        "earth"
+      ],
+      "start_relics": [
+        "iron_spikes"
+      ],
+      "portrait": "res://sprites/characters/Paladin.png",
+      "frame_position": [
+        -41,
+        -6
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "rivet_plate"
+      ]
+    },
+    {
+      "id": "relic_hunter",
+      "display_name": "Relic Hunter",
+      "description": "A treasure seeker with a blessed compass.",
+      "base": {
+        "max_hp": 440,
+        "atk": 15,
+        "armor": 3,
+        "speed": 11,
+        "magic_resist": 0.1,
+        "block_chance": 0.2
+      },
+      "start_gold": 250,
+      "affinity_tags": [
+        "poison",
+        "arcane"
+      ],
+      "start_relics": [
+        "hunters_map"
+      ],
+      "portrait": "res://sprites/characters/Sword Thief D.png",
+      "frame_position": [
+        -41,
+        -6
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "hunters_lens"
+      ]
+    },
+    {
+      "id": "revenant",
+      "retired": true,
+      "display_name": "Revenant",
+      "description": "A corpse that refused the grave.",
+      "base": {
+        "max_hp": 452,
+        "atk": 16,
+        "armor": 4,
+        "speed": 10,
+        "magic_resist": 0.1,
+        "block_chance": 0.25
+      },
+      "start_gold": 200,
+      "affinity_tags": [
+        "poison"
+      ],
+      "start_relics": [
+        "undying_heart"
+      ],
+      "portrait": "res://sprites/characters/Undead Gladiator.png",
+      "frame_position": [
+        -41,
+        -6
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "grave_knuckle"
+      ]
+    },
+    {
+      "id": "rl_warrior",
+      "display_name": "Sol Knight",
+      "description": "The Solar Knight, off the campaign trail.",
+      "base": {
+        "max_hp": 412,
+        "atk": 14,
+        "armor": 4,
+        "speed": 10,
+        "magic_resist": 0.1,
+        "block_chance": 0.3
+      },
+      "start_gold": 240,
+      "affinity_tags": [
+        "earth",
+        "holy"
+      ],
+      "start_relics": [
+        "keen_eye"
+      ],
+      "portrait": "res://sprites/characters/Solar Knight E.png",
+      "frame_position": [
+        -106,
+        -3
+      ],
+      "frame_size": 385,
+      "start_items": [
+        "solar_badge"
+      ]
+    },
+    {
+      "id": "rl_monk",
+      "display_name": "Stonefist",
+      "description": "An unarmed martial artist with Dmg that grows every level.",
+      "base": {
+        "max_hp": 566,
+        "atk": 24,
+        "armor": 10,
+        "speed": 13,
+        "magic_resist": 0.16,
+        "block_chance": 0.25
+      },
+      "start_gold": 260,
+      "affinity_tags": [
+        "earth",
+        "holy"
+      ],
+      "start_relics": [
+        "forge_ember"
+      ],
+      "innate_weapon_slots": 0,
+      "portrait": "res://sprites/characters/Monk.png",
+      "frame_position": [
+        -149,
+        -20
+      ],
+      "frame_size": 520,
+      "start_items": [
+        "stone_prayer_beads"
+      ]
+    },
+    {
+      "id": "rl_archer",
+      "display_name": "Windrunner",
+      "description": "A ranger off the campaign trail. The bow hits hard but has limited shots each battle.",
+      "base": {
+        "max_hp": 440,
+        "atk": 13,
+        "armor": 0,
+        "speed": 11,
+        "magic_resist": 0.1,
+        "block_chance": 0.2
+      },
+      "start_gold": 200,
+      "affinity_tags": [
+        "lightning",
+        "earth"
+      ],
+      "start_relics": [
+        "quick_hands"
+      ],
+      "uses_bow": true,
+      "start_items": [
+        "windrunner_bow"
+      ],
+      "portrait": "res://sprites/characters/Archer.png",
+      "frame_position": [
+        -123,
+        -11
+      ],
+      "frame_size": 439,
+      "innate_weapon_slots": 1
+    },
+    {
+      "id": "tank",
+      "display_name": "Atlas",
+      "description": "A walking fortress. Huge health and Block, but soft hits.",
+      "base": {
+        "max_hp": 570,
+        "atk": 16,
+        "armor": 14,
+        "speed": 8,
+        "magic_resist": 0.1,
+        "block_chance": 0.4
+      },
+      "start_gold": 240,
+      "affinity_tags": [
+        "earth",
+        "holy"
+      ],
+      "start_relics": [
+        "bulwark_stone"
+      ],
+      "portrait": "res://sprites/characters/General C.png",
+      "frame_position": [
+        -34,
+        0
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "rivet_plate"
+      ]
+    },
+    {
+      "id": "ashigaru",
+      "display_name": "Ashigaru",
+      "description": "A foot soldier drilled with the spear.",
+      "base": {
+        "max_hp": 533,
+        "atk": 18,
+        "armor": 4,
+        "speed": 12,
+        "magic_resist": 0.1,
+        "block_chance": 0.25
+      },
+      "start_gold": 220,
+      "affinity_tags": [
+        "lightning",
+        "earth"
+      ],
+      "start_relics": [
+        "spear_drill"
+      ],
+      "start_items": [
+        "ashigaru_yari"
+      ],
+      "portrait": "res://sprites/characters/Ashigaru.png",
+      "frame_position": [
+        -22,
+        -18
+      ],
+      "frame_size": 300
+    },
+    {
+      "id": "boxer",
+      "display_name": "Haru",
+      "description": "A bare-knuckle brawler with very fast hands.",
+      "base": {
+        "max_hp": 432,
+        "atk": 16,
+        "armor": 4,
+        "speed": 14,
+        "magic_resist": 0.1,
+        "block_chance": 0.2
+      },
+      "start_gold": 240,
+      "affinity_tags": [
+        "earth",
+        "beast"
+      ],
+      "start_relics": [
+        "boxing_wraps"
+      ],
+      "innate_weapon_slots": 0,
+      "portrait": "res://sprites/characters/Knuckle Fighter B.png",
+      "frame_position": [
+        -101,
+        -22
+      ],
+      "frame_size": 420,
+      "start_items": [
+        "taped_knuckles"
+      ]
+    },
+    {
+      "id": "dark_arts_professor",
+      "display_name": "Zagreus",
+      "description": "A scholar of forbidden toxins.",
+      "base": {
+        "max_hp": 430,
+        "atk": 15,
+        "armor": 0,
+        "speed": 11,
+        "magic_resist": 0.1,
+        "block_chance": 0.2,
+        "dmg_type": "magic"
+      },
+      "start_gold": 220,
+      "affinity_tags": [
+        "poison",
+        "arcane"
+      ],
+      "start_relics": [
+        "forbidden_tome"
+      ],
+      "portrait": "res://sprites/characters/Lovecraft A.png",
+      "frame_position": [
+        -50,
+        -4
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "toxicology_notes"
+      ]
+    },
+    {
+      "id": "plague_doctor",
+      "display_name": "Achlys",
+      "description": "Spreads the sickness and sells the cure.",
+      "base": {
+        "max_hp": 430,
+        "atk": 13,
+        "armor": 3,
+        "speed": 10,
+        "magic_resist": 0.1,
+        "block_chance": 0.25
+      },
+      "start_gold": 240,
+      "affinity_tags": [
+        "poison",
+        "holy"
+      ],
+      "start_relics": [
+        "healing_tincture"
+      ],
+      "portrait": "res://sprites/characters/Pest Doctor G.png",
+      "frame_position": [
+        -40,
+        0
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "plague_censer_charm"
+      ]
+    },
+    {
+      "id": "snuffy",
+      "display_name": "Snuffy",
+      "description": "Tiny, frantic and very fast, with almost no health or Block.",
+      "base": {
+        "max_hp": 351,
+        "atk": 11,
+        "armor": 0,
+        "speed": 17,
+        "magic_resist": 0.1,
+        "block_chance": 0.1
+      },
+      "start_gold": 260,
+      "affinity_tags": [
+        "lightning",
+        "beast"
+      ],
+      "start_relics": [
+        "scamper_charm"
+      ],
+      "portrait": "res://sprites/characters/Snuffy.png",
+      "frame_position": [
+        -138,
+        -52
+      ],
+      "frame_size": 440,
+      "start_items": [
+        "lucky_acorn"
+      ]
+    },
+    {
+      "id": "sansara",
+      "display_name": "Sansara",
+      "description": "A sorcerer of the old wyrms.",
+      "base": {
+        "max_hp": 430,
+        "atk": 16,
+        "armor": 0,
+        "speed": 10,
+        "magic_resist": 0.1,
+        "block_chance": 0.2,
+        "dmg_type": "magic"
+      },
+      "start_gold": 200,
+      "affinity_tags": [
+        "fire",
+        "arcane"
+      ],
+      "start_relics": [
+        "keen_eye",
+        "dragon_eye"
+      ],
+      "portrait": "res://sprites/characters/Sansara.png",
+      "frame_position": [
+        -24,
+        -4
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "wyrm_sigil"
+      ]
+    },
+    {
+      "id": "valkyrie",
+      "display_name": "Valkyrie",
+      "description": "A chooser of the slain.",
+      "base": {
+        "max_hp": 421,
+        "atk": 15,
+        "armor": 4,
+        "speed": 12,
+        "magic_resist": 0.1,
+        "block_chance": 0.25
+      },
+      "start_gold": 220,
+      "affinity_tags": [
+        "lightning",
+        "holy"
+      ],
+      "start_relics": [
+        "storms_favour"
+      ],
+      "portrait": "res://sprites/characters/Valkyrie.png",
+      "frame_position": [
+        -42,
+        -14
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "valkyrie_feather"
+      ]
+    },
+    {
+      "id": "armored_dwarf",
+      "display_name": "Armored Dwarf",
+      "retired": true,
+      "description": "Slow, stubborn and plated from boot to brow.",
+      "base": {
+        "max_hp": 468,
+        "atk": 22,
+        "armor": 12,
+        "speed": 7,
+        "magic_resist": 0.1,
+        "block_chance": 0.35
+      },
+      "start_gold": 240,
+      "affinity_tags": [
+        "earth",
+        "fire"
+      ],
+      "start_relics": [
+        "hammer_blow"
+      ],
+      "portrait": "res://sprites/characters/Armor Dwarf C.png",
+      "frame_position": [
+        -14,
+        -24
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "dwarven_hearthstone"
+      ]
+    },
+    {
+      "id": "alchemist",
+      "display_name": "Alchemist",
+      "description": "Fights with home-brewed potions.",
+      "base": {
+        "max_hp": 452,
+        "atk": 18,
+        "armor": 4,
+        "speed": 11,
+        "magic_resist": 0.1,
+        "block_chance": 0.2
+      },
+      "start_gold": 260,
+      "affinity_tags": [
+        "arcane",
+        "earth"
+      ],
+      "start_relics": [
+        "masters_still",
+        "steady_corks"
+      ],
+      "innate_weapon_slots": 0,
+      "portrait": "res://sprites/characters/Alchemist Gignos A.png",
+      "frame_position": [
+        -41,
+        -39
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "pocket_alembic"
+      ]
+    },
+    {
+      "id": "grand_wizard",
+      "retired": true,
+      "hidden_name": true,
+      "display_name": "The King",
+      "description": "The greatest caster alive, with huge magic damage.",
+      "base": {
+        "max_hp": 437,
+        "atk": 20,
+        "armor": 0,
+        "speed": 12,
+        "magic_resist": 0.2,
+        "block_chance": 0.2,
+        "dmg_type": "magic"
+      },
+      "start_gold": 260,
+      "affinity_tags": [
+        "arcane",
+        "holy"
+      ],
+      "start_relics": [
+        "forge_ember"
+      ],
+      "portrait": "res://sprites/characters/Great Wizard D.png",
+      "frame_position": [
+        -6,
+        -2
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "crown_shard"
+      ]
+    },
+    {
+      "id": "grand_necro",
+      "display_name": "Hades",
+      "description": "Ruler of the restless dead, draining life with every strike.",
+      "base": {
+        "max_hp": 498,
+        "atk": 17,
+        "armor": 2,
+        "speed": 10,
+        "magic_resist": 0.1,
+        "block_chance": 0.2,
+        "dmg_type": "magic"
+      },
+      "start_gold": 220,
+      "affinity_tags": [
+        "poison",
+        "arcane"
+      ],
+      "start_relics": [
+        "soul_drain"
+      ],
+      "portrait": "res://sprites/characters/High Necromancer.png",
+      "frame_position": [
+        -41,
+        -6
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "underworld_lantern"
+      ]
+    },
+    {
+      "id": "himiko",
+      "display_name": "Himiko",
+      "description": "A shrine keeper who cannot be worn down, and shrugs off magic.",
+      "base": {
+        "max_hp": 421,
+        "atk": 13,
+        "armor": 2,
+        "speed": 10,
+        "magic_resist": 0.3,
+        "block_chance": 0.2,
+        "dmg_type": "magic"
+      },
+      "start_gold": 200,
+      "affinity_tags": [
+        "holy",
+        "arcane"
+      ],
+      "start_relics": [
+        "sacred_flame"
+      ],
+      "portrait": "res://sprites/characters/Himiko A.png",
+      "frame_position": [
+        -39,
+        0
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "shrine_bell"
+      ]
+    },
+    {
+      "id": "black_knight",
+      "display_name": "Black Knight",
+      "description": "A knight in scorched plate whose blows set foes alight.",
+      "base": {
+        "max_hp": 497,
+        "atk": 18,
+        "armor": 6,
+        "speed": 10,
+        "magic_resist": 0.1,
+        "block_chance": 0.3
+      },
+      "start_gold": 240,
+      "affinity_tags": [
+        "fire",
+        "arcane"
+      ],
+      "start_relics": [
+        "cinder_blade"
+      ],
+      "portrait": "res://sprites/characters/Black Knight.png",
+      "frame_position": [
+        -41,
+        -6
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "scorched_gauntlet"
+      ]
+    },
+    {
+      "id": "paladin",
+      "display_name": "Paladin",
+      "description": "A sworn shield of the faith, mending through every fight.",
+      "base": {
+        "max_hp": 444,
+        "atk": 17,
+        "armor": 8,
+        "speed": 10,
+        "magic_resist": 0.1,
+        "block_chance": 0.3
+      },
+      "start_gold": 220,
+      "affinity_tags": [
+        "holy",
+        "earth"
+      ],
+      "start_relics": [
+        "healing_tincture"
+      ],
+      "portrait": "res://sprites/characters/Paladin.png",
+      "frame_position": [
+        -41,
+        -6
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "oathbound_locket"
+      ]
+    },
+    {
+      "id": "templar_knight",
+      "display_name": "Joshua",
+      "description": "A veteran of the long crusade who grows hardier every encounter.",
+      "base": {
+        "max_hp": 499,
+        "atk": 16,
+        "armor": 8,
+        "speed": 9,
+        "magic_resist": 0.1,
+        "block_chance": 0.3
+      },
+      "start_gold": 240,
+      "affinity_tags": [
+        "holy",
+        "earth"
+      ],
+      "start_relics": [
+        "heartstone"
+      ],
+      "portrait": "res://sprites/characters/Temple Knight.png",
+      "frame_position": [
+        -80,
+        -1
+      ],
+      "frame_size": 380,
+      "start_items": [
+        "rivet_plate"
+      ]
+    },
+    {
+      "id": "enchanter",
+      "retired": true,
+      "display_name": "Enchanter",
+      "description": "A weaver of dark magic. Fragile, but the spells hit hard.",
+      "base": {
+        "max_hp": 367,
+        "atk": 19,
+        "armor": 0,
+        "speed": 11,
+        "magic_resist": 0.1,
+        "block_chance": 0.15,
+        "dmg_type": "magic"
+      },
+      "start_gold": 200,
+      "affinity_tags": [
+        "poison",
+        "arcane"
+      ],
+      "start_relics": [
+        "keen_eye"
+      ],
+      "portrait": "res://sprites/characters/Enchanter B.png",
+      "frame_position": [
+        -47,
+        -14
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "hex_thread"
+      ]
+    },
+    {
+      "id": "makken",
+      "display_name": "Makken",
+      "description": "A vampire who feeds on every wound.",
+      "base": {
+        "max_hp": 495,
+        "atk": 19,
+        "armor": 4,
+        "speed": 11,
+        "magic_resist": 0.1,
+        "block_chance": 0.2
+      },
+      "start_gold": 200,
+      "affinity_tags": [
+        "arcane",
+        "poison"
+      ],
+      "start_relics": [
+        "blood_thirst"
+      ],
+      "portrait": "res://sprites/characters/Makken.png",
+      "frame_position": [
+        -41,
+        -6
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "blood_fang_charm"
+      ]
+    },
+    {
+      "id": "erebus",
+      "display_name": "Erebus",
+      "description": "A primordial god of darkness, blinding all who face him.",
+      "base": {
+        "max_hp": 445,
+        "atk": 16,
+        "armor": 2,
+        "speed": 10,
+        "magic_resist": 0.15,
+        "block_chance": 0.2,
+        "dmg_type": "magic"
+      },
+      "start_gold": 220,
+      "affinity_tags": [
+        "arcane",
+        "poison"
+      ],
+      "start_relics": [
+        "keen_eye"
+      ],
+      "portrait": "res://sprites/enemies/Erebus.png",
+      "frame_position": [
+        -41,
+        14
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "umbral_shroud"
+      ]
+    },
+    {
+      "id": "albus",
+      "display_name": "Albus",
+      "description": "A bloated toad sage who drowns foes in venom. Huge health, but slow.",
+      "base": {
+        "max_hp": 577,
+        "atk": 14,
+        "armor": 4,
+        "speed": 8,
+        "magic_resist": 0.1,
+        "block_chance": 0.2
+      },
+      "start_gold": 200,
+      "start_runes": [
+        "venom"
+      ],
+      "affinity_tags": [
+        "poison",
+        "earth"
+      ],
+      "start_relics": [
+        "forbidden_tome"
+      ],
+      "portrait": "res://sprites/characters/Albus.png",
+      "frame_position": [
+        -54,
+        6
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "toad_stone"
+      ]
+    },
+    {
+      "id": "midas",
+      "display_name": "Midas",
+      "description": "A skeleton king who refuses to stay dead. Shrugs off magic.",
+      "base": {
+        "max_hp": 437,
+        "atk": 15,
+        "armor": 4,
+        "speed": 10,
+        "magic_resist": 0.35,
+        "block_chance": 0.25
+      },
+      "start_gold": 200,
+      "affinity_tags": [
+        "poison",
+        "earth"
+      ],
+      "start_relics": [
+        "undying_heart",
+        "bone_magnet"
+      ],
+      "portrait": "res://sprites/characters/Midas.png",
+      "frame_position": [
+        -41,
+        -6
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "midas_coin"
+      ]
+    },
+    {
+      "id": "rl_pumpkin",
+      "display_name": "Pumpkin Head",
+      "description": "A Halloween scarecrow with a candle for a brain. Burns, frightens and loves a treat.",
+      "base": {
+        "max_hp": 481,
+        "atk": 18,
+        "armor": 3,
+        "speed": 10,
+        "magic_resist": 0.1,
+        "block_chance": 0.25
+      },
+      "start_gold": 220,
+      "affinity_tags": [
+        "poison",
+        "fire"
+      ],
+      "start_relics": [
+        "lantern_head",
+        "witchs_bargain"
+      ],
+      "start_items": [
+        "hollow_candle",
+        "jacks_ember"
+      ],
+      "portrait": "res://sprites/characters/Pumpkin Head.png",
+      "frame_position": [
+        -93,
+        -8
+      ],
+      "frame_size": 387
+    },
+    {
+      "id": "rl_butcher",
+      "display_name": "The Butcher",
+      "description": "A masked brute with a bloody cleaver. Slow, huge and always cutting.",
+      "base": {
+        "max_hp": 515,
+        "atk": 24,
+        "armor": 2,
+        "speed": 11,
+        "magic_resist": 0.1,
+        "block_chance": 0.2
+      },
+      "start_gold": 200,
+      "affinity_tags": [
+        "poison",
+        "beast"
+      ],
+      "start_relics": [
+        "meat_hook",
+        "witchs_bargain"
+      ],
+      "start_items": [
+        "butchers_cleaver",
+        "butchers_hook"
+      ],
+      "portrait": "res://sprites/characters/Butcher.png",
+      "frame_position": [
+        -93,
+        -8
+      ],
+      "frame_size": 387
+    },
+    {
+      "id": "jeiku",
+      "display_name": "Jeiku",
+      "description": "A delinquent gambler with a wooden sword. Quick and lucky, but frail.",
+      "base": {
+        "max_hp": 385,
+        "atk": 14,
+        "armor": 1,
+        "speed": 15,
+        "magic_resist": 0.1,
+        "block_chance": 0.1,
+        "dodge_chance": 0.15
+      },
+      "start_gold": 240,
+      "affinity_tags": [],
+      "start_relics": [
+        "dice_cup",
+        "gamblers_chance"
+      ],
+      "start_items": [
+        "jeiku_bokken"
+      ],
+      "portrait": "res://sprites/characters/Jeiku.png",
+      "frame_position": [
+        -101,
+        -22
+      ],
+      "frame_size": 420
+    },
+    {
+      "id": "rl_king",
+      "hidden_name": true,
+      "display_name": "The King",
+      "description": "The Void's own sovereign, crowned in holy fire and old runes.",
+      "base": {
+        "max_hp": 389,
+        "atk": 14,
+        "armor": 0,
+        "speed": 10,
+        "magic_resist": 0.15,
+        "block_chance": 0.15,
+        "dmg_type": "magic"
+      },
+      "start_gold": 220,
+      "affinity_tags": [
+        "holy",
+        "arcane"
+      ],
+      "start_relics": [
+        "sacred_flame",
+        "keen_eye"
+      ],
+      "portrait": "res://sprites/characters/Great Wizard D.png",
+      "frame_position": [
+        -6,
+        -2
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "sovereigns_seal"
+      ]
+    },
+    {
+      "id": "fallen_paladin",
+      "display_name": "Fallen Paladin",
+      "description": "A paladin who broke his oath and wears his curses as armor.",
+      "base": {
+        "max_hp": 488,
+        "atk": 19,
+        "armor": 8,
+        "speed": 10,
+        "magic_resist": 0.1,
+        "block_chance": 0.3
+      },
+      "start_gold": 220,
+      "affinity_tags": [
+        "poison",
+        "earth"
+      ],
+      "start_relics": [
+        "witchs_bargain"
+      ],
+      "portrait": "res://sprites/enemies/Paladin Cursed A.png",
+      "frame_position": [
+        -63,
+        14
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "coffin_lid_shield"
+      ]
+    },
+    {
+      "id": "jerry",
+      "display_name": "Jerry",
+      "description": "No relation to the other Jerrys. Probably.",
+      "base": {
+        "max_hp": 470,
+        "atk": 15,
+        "armor": 4,
+        "speed": 12,
+        "magic_resist": 0.1,
+        "block_chance": 0.2
+      },
+      "start_gold": 200,
+      "affinity_tags": [
+        "earth",
+        "arcane"
+      ],
+      "start_relics": [
+        "familiar_face"
+      ],
+      "portrait": "res://sprites/characters/Jerry.png",
+      "frame_position": [
+        -11,
+        14
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "slime_repair_kit"
+      ]
+    },
+    {
+      "id": "the_kidd",
+      "display_name": "The Kidd",
+      "description": "A jester who hexes his foes.",
+      "base": {
+        "max_hp": 376,
+        "atk": 17,
+        "armor": 0,
+        "speed": 13,
+        "magic_resist": 0.1,
+        "block_chance": 0.15,
+        "dodge_chance": 0.05
+      },
+      "start_gold": 200,
+      "affinity_tags": [
+        "arcane",
+        "poison"
+      ],
+      "start_relics": [
+        "fools_curse",
+        "sleight_of_hand"
+      ],
+      "portrait": "res://sprites/enemies/Bugler.png",
+      "frame_position": [
+        -41,
+        -6
+      ],
+      "frame_size": 300,
+      "start_items": [
+        "deck_of_cards",
+        "confetti_cannon"
+      ]
+    },
+    {
+      "id": "tamer",
+      "retired": true,
+      "display_name": "Tamer",
+      "description": "A beast tamer who fights beside his pets. Pets drop for him alone.",
+      "base": {
+        "max_hp": 430,
+        "atk": 16,
+        "armor": 3,
+        "speed": 11,
+        "magic_resist": 0.1,
+        "block_chance": 0.2
+      },
+      "start_gold": 200,
+      "affinity_tags": [
+        "beast",
+        "earth"
+      ],
+      "start_relics": [
+        "tamers_bond"
+      ],
+      "portrait": "res://sprites/characters/Tamer.png",
+      "frame_position": [
+        -56,
+        -8
+      ],
+      "frame_size": 360,
+      "start_items": [
+        "guard_tortoise"
+      ]
+    }
+  ]
+}
