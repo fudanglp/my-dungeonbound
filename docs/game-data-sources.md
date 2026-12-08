@@ -41,3 +41,5 @@ python3 battle_viewer/server.py
 ```
 
 已启动服务时，可用 `GET /api/battles` 获取场次列表，再用 `GET /api/battles/<id>` 获取完整事件。`id` 取列表返回的文件名。
+
+转盘报价、待结算存档和落点日志的读取方法，以及两次实转的对账样本，见[转盘报价与结算调试记录](wheel-debugging.md)。

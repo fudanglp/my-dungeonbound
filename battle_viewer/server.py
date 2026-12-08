@@ -3,6 +3,7 @@ import argparse
 import json
 import mimetypes
 import re
+import time
 from datetime import datetime, timezone
 from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -14,6 +15,25 @@ DEFAULT = Path.home() / '.local/share/Steam/steamapps/compatdata/5200620/pfx/dri
 SPRITES = WEB.parent / 'third_party/KyleDerZweite-dungeonbound/docs/planner/sprites'
 RECORD = re.compile(r'(\d{4}-\d\d-\d\dT\d\d-\d\d-\d\d)_\d+_(\d+)_(\d+)\.jsonl')
 OUTCOMES = {'squad_cleared': '胜利', 'player_died': '战败', 'battle_drawn': '平局'}
+
+
+def route_preview(directory):
+    live = directory / 'route_preview.json'
+    if live.is_file():
+        if time.time() - live.stat().st_mtime > 8:
+            return {'waiting': False, 'source': 'idle'}
+        return json.loads(live.read_bytes())
+    preview = directory / 'route_reconstructed.json'
+    save = directory / 'save.json'
+    if preview.is_file() and save.is_file():
+        snapshot = json.loads(preview.read_bytes())
+        run = json.loads(save.read_bytes()).get('roguelite', {})
+        round_data = run.get('round', {})
+        if (run.get('active') and run.get('run_uid') == snapshot['run_uid']
+                and round_data.get('seed') == snapshot['seed'] and not round_data.get('next_route')
+                and run.get('climb_floor', -1) + 1 == snapshot['floor']):
+            return snapshot
+    return {'waiting': False, 'source': 'awaiting_reader'}
 
 
 @lru_cache(maxsize=1)
@@ -84,6 +104,14 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         route = urlsplit(self.path).path
         try:
+            if route == '/api/wheel-history':
+                archive = self.server.records.parent / 'wheel_history'
+                rows = [json.loads(p.read_bytes()) for p in archive.glob('*.json') if not p.is_symlink()]
+                self.send_json(sorted(rows, key=lambda r: r['observed_at'], reverse=True))
+                return
+            if route == '/api/routes':
+                self.send_json(route_preview(self.server.records.parent))
+                return
             if route.startswith('/api/equipment/'):
                 item = equipment_catalog().get(route.removeprefix('/api/equipment/'))
                 self.send_json(item)
@@ -106,7 +134,9 @@ class Handler(BaseHTTPRequestHandler):
                     rows, skipped = read_events(path)
                     self.send_json({'events': rows, 'skipped': skipped})
                     return
-            if route in ('/', '/battles', '/app.js', '/style.css'):
+            if route == '/routes':
+                path = WEB / 'routes.html'
+            elif route in ('/', '/battles', '/app.js', '/routes.js', '/style.css'):
                 path = WEB / ('index.html' if route in ('/', '/battles') else route[1:])
             elif re.fullmatch(r'/sprites/[a-zA-Z0-9_-]+\.png', route):
                 path = SPRITES / route.split('/')[-1]
@@ -118,7 +148,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(404)
         except (BrokenPipeError, ConnectionResetError):
             pass
-        except OSError:
+        except (OSError, ValueError):
             self.send_error(500, 'Cannot read the battle archive')
 
 
