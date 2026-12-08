@@ -120,7 +120,7 @@ GitHub 搜索还会返回多个同名项目，例如 C++ 地牢爬行游戏、Ga
 | `third_party/arxae-DungeonboundOverlay` | <https://github.com/arxae/DungeonboundOverlay> | 原始 overlay，作为节点路径、属性名、评分和战斗读取逻辑的参考 |
 | `third_party/neoru-droid-dungeonbound-mod-ru` | <https://github.com/neoru-droid/dungeonbound-mod-ru> | Cheat Engine 表和单人 mod，仅作为属性和内存结构线索 |
 
-三个克隆都没有 Git submodule。当前主仓库也没有 `.gitmodules`。这些目录保持为独立的普通 Git 克隆，尚未把它们注册成当前项目的 submodule。这样可以先固定当前克隆内容并直接阅读源码，避免把第三方仓库的更新和安装流程绑定到本项目。
+主仓库通过 Git submodule 固定这三个参考仓库的提交，上游地址见 [.gitmodules](../.gitmodules)。首次克隆主仓库时使用 `git clone --recurse-submodules <主仓库地址>`。已有检出可在主仓库根目录运行 `git submodule update --init --recursive`，再用 `git submodule status` 查看实际版本。
 
 ### 已完成的离线检查
 

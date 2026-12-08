@@ -1,0 +1,9 @@
+[submodule "third_party/arxae-DungeonboundOverlay"]
+	path = third_party/arxae-DungeonboundOverlay
+	url = https://github.com/arxae/DungeonboundOverlay.git
+[submodule "third_party/KyleDerZweite-dungeonbound"]
+	path = third_party/KyleDerZweite-dungeonbound
+	url = https://github.com/KyleDerZweite/dungeonbound.git
+[submodule "third_party/neoru-droid-dungeonbound-mod-ru"]
+	path = third_party/neoru-droid-dungeonbound-mod-ru
+	url = https://github.com/neoru-droid/dungeonbound-mod-ru.git
