@@ -47,7 +47,12 @@ function describe(r) {
 }
 function renderList() {
   const q = $('search').value.trim().toLowerCase();
-  const list = state.battles.filter(b => titleOf(b).toLowerCase().includes(q));
+  const dateFilter = $('battle-date').value;
+  const list = state.battles.filter(b => {
+    const date = new Date(b.started);
+    const localDay = [date.getFullYear(), String(date.getMonth()+1).padStart(2,'0'), String(date.getDate()).padStart(2,'0')].join('-');
+    return (!dateFilter || dateFilter === localDay) && titleOf(b).toLowerCase().includes(q);
+  });
   const frag = document.createDocumentFragment();
   let previousDay = '';
   for (const b of list) {
@@ -59,7 +64,7 @@ function renderList() {
     const top = el('div',null,'battle-top');
     top.append(el('strong',titleOf(b)),resultBadge(b));
     btn.append(top,el('small',`${clock.format(date)}　·　${b.count} 个事件`));
-    btn.onclick = () => selectBattle(b);
+    btn.onclick = () => selectBattle(b,true);
     frag.append(btn);
   }
   $('battles').replaceChildren(list.length ? frag : el('p','没有匹配的对战','muted'));
@@ -90,6 +95,68 @@ function jump(seq) {
   const row = $(`seq-${seq}`);
   if (row) { row.open = true; row.scrollIntoView({block:'center'}); }
 }
+function rawFields(label, value) {
+  const detail = el('details');
+  detail.append(el('summary',label),el('pre',JSON.stringify(value,null,2)));
+  return detail;
+}
+async function showItem(item, seq, loadoutItem) {
+  const dialog = $('gear');
+  const body = $('gear-body');
+  const panel = el('section');
+  const base = (item.base_id || item.id || '').replace(/#L\d+$/, '');
+  const recorded = loadoutItem || item;
+  $('gear-name').textContent = `${nameOf(item)}${item.level ? ` · Lv.${item.level}` : ''}`;
+  body.replaceChildren(el('h3','本场装备'));
+  if (recorded.description_en) {
+    body.append(el('p',recorded.description_en.replace(/\[\/?(?:color|font_size)(?:=[^\]]*)?\]/g,''),'gear-description'));
+  }
+  if (recorded.spec) body.append(rawFields('展开阵容快照中的实例属性',recorded.spec));
+  else body.append(el('p','这份记录仅保存了部分快照字段。','muted'));
+  const {spec, description_en, ...eventFields} = item;
+  body.append(rawFields(seq == null ? '装备快照字段' : '首次触发时的字段',eventFields));
+  if (seq != null) {
+    const go = el('button',`定位首次触发 #${seq}`,'item');
+    go.onclick = () => {dialog.close(); jump(seq);}; body.append(go);
+  }
+  panel.textContent = '读取基础资料…'; body.append(panel);
+  if (!dialog.open) dialog.showModal();
+  try {
+    const data = /^[\w-]+$/.test(base) ? await json(`/api/equipment/${encodeURIComponent(base)}`) : null;
+    if (!data) {panel.textContent = '此 ID 暂无对应的基础资料。'; return;}
+    const def = data.definition;
+    panel.replaceChildren(el('h3',`基础装备 · ${def.display_name}`),el('small',`Build ${data.build} · ${def.id} · ${def.rarity} · ${def.slot}`),el('p',data.mechanics.game_description_en,'gear-description'));
+    for (const [effect, rule] of Object.entries(data.effects)) {
+      panel.append(el('p',`${effect}　${rule.resolution_zh}`),el('code',rule.handler));
+    }
+    panel.append(rawFields('基础词条及原始数值',def),rawFields('触发槽与条件',data.mechanics.trigger_slots));
+  } catch {panel.textContent = '基础资料读取失败，请重新打开装备详情。';}
+}
+function itemCard(item, count, seq, loadoutItem) {
+  const btn = el('button', null, 'item');
+  const base = (item?.base_id || item?.id || '').split('#')[0];
+  if (/^[\w-]+$/.test(base)) {
+    const img = document.createElement('img'); img.alt = ''; img.src = `/sprites/${base}.png`; img.onerror = () => img.remove(); btn.append(img);
+  }
+  const label = nameOf(item) || base || '未知装备';
+  btn.append(el('span', `${label}${item?.level > 1 ? ` · L${item.level}` : ''}`));
+  if (count > 1) btn.append(el('small', `×${count}`));
+  btn.title = '查看装备详情';
+  btn.onclick = () => showItem(item, seq, loadoutItem);
+  return btn;
+}
+function renderLoadout(host, items, emptyText) {
+  if (!Array.isArray(items) || !items.length) {
+    host.append(el('p', Array.isArray(items) ? '未装备物品' : emptyText, 'muted'));
+    return;
+  }
+  const counts = new Map();
+  for (const item of items) {
+    const key = item.instance_id || JSON.stringify(item);
+    const current = counts.get(key) || {item, count:0}; current.count++; counts.set(key, current);
+  }
+  for (const value of counts.values()) host.append(itemCard(value.item, value.count));
+}
 function renderDetail(b, data) {
   const rows = data.events;
   const engaged = rows.find(r => r.event === 'enemy_engaged');
@@ -108,22 +175,38 @@ function renderDetail(b, data) {
     const go = el('button','定位事件 ↗','goto'); go.onclick = () => jump(peak.seq); max.append(go);
   }
   $('metrics').replaceChildren(metric('记录时长',seconds(b.elapsed),'秒'),metric('伤害回调',damage.length,'次'),max);
+  const player = rows.find(r => Array.isArray(r.player?.items))?.player;
+  const playerHost = $('player-items');
+  playerHost.replaceChildren();
+  renderLoadout(playerHost, player?.items, '此场未记录玩家装备');
+  const opponents = new Map();
+  for (const r of rows.filter(r => r.event === 'enemy_engaged')) {
+    opponents.set(r.enemy?.instance_id ?? r.seq, r);
+  }
+  const opponentHost = $('opponent-items');
+  opponentHost.replaceChildren();
+  if (!opponents.size) opponentHost.append(el('p','此场未记录对手装备','muted'));
+  for (const r of opponents.values()) {
+    if (opponents.size > 1) opponentHost.append(el('strong',nameOf(r.enemy),'loadout-name'));
+    renderLoadout(opponentHost, r.opponent?.items, '此场未记录对手装备');
+  }
+  $('loadouts').hidden = false;
+  const loadoutByInstance = new Map();
+  for (const side of [player, ...Array.from(opponents.values(), r => r.opponent)]) {
+    for (const item of side?.items || []) {
+      if (item.instance_id) loadoutByInstance.set(item.instance_id, item);
+    }
+  }
   const items = new Map();
   for (const r of rows) {
     const item = r.placement?.item;
     if (r.event !== 'equip_piece_triggered' || !item) continue;
-    const key = item.id || nameOf(item);
+    const key = item.instance_id || JSON.stringify(item);
     const v = items.get(key) || {item,count:0,seq:r.seq}; v.count++; items.set(key,v);
   }
   $('equipment').hidden = !items.size;
   $('items').replaceChildren(...Array.from(items.values(),v => {
-    const btn = el('button',null,'item');
-    const base = (v.item.id || '').split('#')[0];
-    if (/^[\w-]+$/.test(base)) {
-      const img = document.createElement('img'); img.alt = ''; img.src = `/sprites/${base}.png`; img.onerror = () => img.remove(); btn.append(img);
-    }
-    btn.append(el('span',nameOf(v.item)),el('small',`×${v.count}`));
-    btn.title = '定位首次触发'; btn.onclick = () => jump(v.seq); return btn;
+    return itemCard(v.item, v.count, v.seq, loadoutByInstance.get(v.item.instance_id));
   }));
   $('warning').hidden = !data.skipped;
   $('warning').textContent = `有 ${data.skipped} 行记录无法解析`;
@@ -134,12 +217,13 @@ async function json(url) {
   if (!response.ok) throw Error(String(response.status));
   return response.json();
 }
-async function selectBattle(b) {
+async function selectBattle(b, explicit = false) {
+  if (explicit) history.replaceState(null,'',`#${b.id}`);
   const request = ++state.request;
   if (state.id !== b.id) {
     state.group = '全部'; $('query').value = ''; state.version = null; state.id = b.id;
     $('detail').hidden = true; $('empty').hidden = false; $('empty').textContent = '正在读取事件…';
-    history.replaceState(null,'',`#${b.id}`); renderList();
+    renderList();
   }
   try {
     const data = await json(`/api/battles/${encodeURIComponent(b.id)}`);
@@ -169,4 +253,4 @@ async function refresh() {
 for (const group of groups) {
   const btn = el('button',group); btn.onclick = () => {state.group = group; renderTimeline();}; $('filters').append(btn);
 }
-$('query').oninput = renderTimeline; $('search').oninput = renderList; refresh();
+$('query').oninput = renderTimeline; $('search').oninput = renderList; $('battle-date').oninput = renderList; refresh();

@@ -16,6 +16,24 @@ RECORD = re.compile(r'(\d{4}-\d\d-\d\dT\d\d-\d\d-\d\d)_\d+_(\d+)_(\d+)\.jsonl')
 OUTCOMES = {'squad_cleared': '胜利', 'player_died': '战败', 'battle_drawn': '平局'}
 
 
+@lru_cache(maxsize=1)
+def equipment_catalog():
+    directory = WEB.parent / 'data/27229087'
+    definitions = json.loads((directory / 'equipment.json').read_bytes())
+    mechanics = json.loads((directory / 'equipment-mechanics.json').read_bytes())
+    catalog = {}
+    for item in definitions['items']:
+        record = mechanics['by_item'][item['id']]
+        effects = [effect for slot in record['trigger_slots'] for effect in slot['effects']]
+        effects.extend(record['other_effects'])
+        catalog[item['id']] = dict(build=definitions['steam_build_id'], definition=item,
+                                   mechanics=record, effects={e['ref']: {
+                                       key: mechanics['effects'][e['ref']][key]
+                                       for key in ('resolution_zh', 'handler')
+                                   } for e in effects})
+    return catalog
+
+
 def read_events(path):
     events = []
     skipped = 0
@@ -66,6 +84,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         route = urlsplit(self.path).path
         try:
+            if route.startswith('/api/equipment/'):
+                item = equipment_catalog().get(route.removeprefix('/api/equipment/'))
+                self.send_json(item)
+                return
             if route == '/api/battles':
                 summaries = []
                 for path in self.server.records.glob('*.jsonl'):
@@ -84,8 +106,8 @@ class Handler(BaseHTTPRequestHandler):
                     rows, skipped = read_events(path)
                     self.send_json({'events': rows, 'skipped': skipped})
                     return
-            if route in ('/', '/app.js', '/style.css'):
-                path = WEB / ('index.html' if route == '/' else route[1:])
+            if route in ('/', '/battles', '/app.js', '/style.css'):
+                path = WEB / ('index.html' if route in ('/', '/battles') else route[1:])
             elif re.fullmatch(r'/sprites/[a-zA-Z0-9_-]+\.png', route):
                 path = SPRITES / route.split('/')[-1]
             else:

@@ -55,6 +55,11 @@ func snapshot(value: Variant) -> Variant:
 		for key in ["id", "display_name", "level", "current_hp", "max_hp", "block_pool", "stacks"]:
 			if key in value:
 				obj[key] = value.get(key)
+		if value.has_method("get_base_id"):
+			obj["base_id"] = value.get_base_id()
+		for key in ["rarity", "slot", "trigger_type", "trigger_effect", "trigger_amount"]:
+			if key in value:
+				obj[key] = value.get(key)
 		if value.has_method("get_status_stacks"):
 			obj["regen_stacks"] = regen_stacks(value)
 		if value.has_method("get_base_id") and value.get_base_id() == "divine_spark":
@@ -80,11 +85,42 @@ func opponent(fighter: Object) -> Dictionary:
 		for field in ["character", "floor", "bid", "player_name", "relics"]:
 			if build.has(field):
 				info[field] = build[field]
-		info["items"] = []
-		for item in fighter.get("rival_items"):
-			info.items.append(snapshot(item))
+		var board = fighter.get("rival_loadout")
+		info["items"] = item_snapshots(board.get_equipped_list() if board != null else fighter.get("rival_items"))
 	elif info.has("enemy_id") and info.enemy_id != "pvp_challenger":
 		info["kind"] = "monster"
+		var board = fighter.get("monster_loadout")
+		info["items"] = item_snapshots(board.get_equipped_list()) if board != null else []
+	return info
+
+func item_snapshots(items: Variant) -> Array:
+	var result: Array = []
+	if items is Array:
+		for item in items:
+			if item is Object and is_instance_valid(item):
+				var entry: Dictionary = snapshot(item)
+				if item.has_method("to_spec"):
+					entry["spec"] = item.to_spec()
+				if item.has_method("english_description"):
+					entry["description_en"] = item.english_description()
+				result.append(entry)
+	return result
+
+func player_snapshot() -> Dictionary:
+	var info := {}
+	var game := get_node_or_null("/root/Global")
+	if game == null:
+		return info
+	var board = game.get("inventory")
+	if board != null:
+		info["items"] = item_snapshots(board.get_equipped_list())
+	var run = game.get("current_run")
+	if run != null and run.player != null:
+		info["character"] = run.character_id
+		info["runtime"] = snapshot(run.player)
+		for key in ["atk", "armor", "speed", "crit_chance", "dodge_chance", "magic_resist"]:
+			if key in run.player:
+				info[key] = run.player.get(key)
 	return info
 
 func begin() -> void:
@@ -110,6 +146,8 @@ func record(event: String, keys: Array, values: Array) -> void:
 	var row := {"seq": sequence, "elapsed_us": Time.get_ticks_usec() - start_us, "event": event}
 	for i in keys.size():
 		row[keys[i]] = snapshot(values[i])
+	if event == "battle_started":
+		row["player"] = player_snapshot()
 	if event == "enemy_engaged" and is_instance_valid(values[0]):
 		row["opponent"] = opponent(values[0])
 		engaged_enemies[values[0].get_instance_id()] = weakref(values[0])

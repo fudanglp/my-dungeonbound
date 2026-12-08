@@ -1,0 +1,43 @@
+# Dungeonbound 游戏信息怎么获取
+
+本文记录本机 Steam AppID `5200620`、build `27229087` 的数据来源。查基础数值用游戏资源，查某一局出现的阵容用存档，查某一次扣血用战斗记录；要解释计算顺序，再对照同一 build 的脚本。[装备机制说明](equipment-mechanics.md)
+
+## 装备、人物、任务和技能从哪里来
+
+提取时使用本机游戏 EXE 的副本和单独的 Proton 前缀，以 Godot 的 `--headless` 模式启动。副本的 `override.cfg` 加载临时 GDScript，脚本用 `DirAccess` 枚举 `res://`、用 `FileAccess` 读取内嵌资源，并查询初始化后的装备和人物数据库。仓库按 Steam build 保存结果。最初调查的社区 overlay 另外提供 `Shift+F8` 和 `F9` 导出，相关说明见[早期调查](dungeonbound-analysis-notes.md)。
+
+| 要查的信息 | 实际读取位置或生成方法 | 仓库文件 |
+| --- | --- | --- |
+| 782 个基础装备 ID 及原始数值 | `res://game/data/items.json`，保留零值和 `retired` 字段 | [equipment.json](../data/27229087/equipment.json) |
+| 人物和基础属性 | `CharacterDB._characters` 的 9 个基础角色，加上 `res://game/data/roguelite_characters.json` 的 44 条定义 | [characters.json](../data/27229087/characters.json) |
+| 任务、目标及奖励 | `res://game/data/quests.json` 和 `roguelite_quests.json` | [quests.json](../data/27229087/quests.json) |
+| 技能树及前置关系 | `res://game/data/skill_trees/*.json` | [skills.json](../data/27229087/skills.json) |
+| 装备词条与效果说明 | 以装备 ID 关联原始字段、`EquipmentDB._items` 中装备的 `english_description()` 及锻造等规则表 | [affixes.json](../data/27229087/affixes.json) |
+| 触发时机与伤害处理函数 | 读取游戏包的 `.gdc`，按 GDScript token 和行号定位条件与效果分支，再关联装备字段、运行时标志及使用该分支的 ID | [equipment-mechanics.json](../data/27229087/equipment-mechanics.json) |
+
+核对版本可在 `~/.local/share/Steam/steamapps/appmanifest_5200620.acf` 查 `buildid`。索引中的行号对应提取时的游戏脚本。仓库已保存上述 JSON；生成这些静态表的临时导出及索引脚本尚未纳入版本控制。
+
+## 下一场对手和本场对手怎么查
+
+本机 Godot `user://` 对应以下目录。后面的命令可在同一个终端执行。
+
+```sh
+game_user="$HOME/.local/share/Steam/steamapps/compatdata/5200620/pfx/drive_c/users/steamuser/AppData/Roaming/Godot/app_userdata/Dungeonbound"
+jq '.roguelite.round | {floor, step, rivals: ((.rivals // {}) | to_entries | sort_by(.key | tonumber) | map({step: .key, player: .value.player_name, hero: .value.character, items: .value.items}))}' "$game_user/save.json"
+```
+
+`save.json` 的 `roguelite.round.rivals` 以步骤编号保存这一轮排好的对手，可以和当前 `step` 对照。`roguelite_rival_cache.json` 的 `floors` 保存各层候选阵容，可用于核对名字、装备和布局。战斗开始后，优先查本场 `enemy_engaged` 事件的 `opponent.kind`。新版记录器根据游戏的 `rival_build`、`rival_bot` 等字段区分怪物、机器人阵容、自己的历史阵容和异步对手。旧记录可能只有敌方显示名，通过缓存匹配得到的身份属于推断。[身份判定实现](../battle_recorder/recorder.gd)
+
+## 每场战斗怎么采集和查看
+
+本机 Steam 安装目录下的 `override.cfg` 和 `battle_recorder/` 分别链接到仓库内的配置和脚本目录。游戏启动时通过 Godot autoload 加载 `DungeonboundBattleRecorder`，它订阅 `/root/EventBus` 的战斗信号和 `/root/CombatLog.line_added` 的战报文本。`battle_started` 打开一个 `user://battle_records/*.jsonl` 文件，每行一个事件。`seq` 表示该场内的回调顺序，`elapsed_us` 表示从开始记录起经过的微秒。[加载配置](../battle_recorder/override.cfg) · [记录器](../battle_recorder/recorder.gd)
+
+查单次伤害时，对照同场的 `damage_dealt`、`line_added`、`status_ticked` 和 `equip_piece_triggered`。`damage_dealt.target.current_hp` 是这笔扣血前的快照；`status_ticked.amount` 也可能是治疗。伤害信号提供目标、类型和数值，确定来源装备还需要战报或代码分支支持。游戏自己的 `user://logs/godot.log` 在含有 `[combat]` 行时也能补查文本。[实际对局示例](equipment-mechanics.md#一段真实的结算顺序)
+
+网页读取本机 JSONL，每 3 秒刷新。从仓库根目录运行以下命令即可启动查看器。自定义记录目录可用 `--records` 指定。[本机战斗档案](http://127.0.0.1:8765/) · [服务实现](../battle_viewer/server.py)
+
+```sh
+python3 battle_viewer/server.py
+```
+
+已启动服务时，可用 `GET /api/battles` 获取场次列表，再用 `GET /api/battles/<id>` 获取完整事件。`id` 取列表返回的文件名。
