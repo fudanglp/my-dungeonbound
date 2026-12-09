@@ -109,6 +109,13 @@ class Handler(BaseHTTPRequestHandler):
                 rows = [json.loads(p.read_bytes()) for p in archive.glob('*.json') if not p.is_symlink()]
                 self.send_json(sorted(rows, key=lambda r: r['observed_at'], reverse=True))
                 return
+            if route == '/api/forge':
+                snapshot = self.server.records.parent / 'forge_prediction.json'
+                if snapshot.is_file() and time.time() - snapshot.stat().st_mtime < 10:
+                    self.send_json(json.loads(snapshot.read_bytes()))
+                else:
+                    self.send_json({'status': 'offline'})
+                return
             if route == '/api/routes':
                 self.send_json(route_preview(self.server.records.parent))
                 return
@@ -134,9 +141,9 @@ class Handler(BaseHTTPRequestHandler):
                     rows, skipped = read_events(path)
                     self.send_json({'events': rows, 'skipped': skipped})
                     return
-            if route == '/routes':
-                path = WEB / 'routes.html'
-            elif route in ('/', '/battles', '/app.js', '/routes.js', '/style.css'):
+            if route in ('/routes', '/forge'):
+                path = WEB / (route[1:] + '.html')
+            elif route in ('/', '/battles', '/app.js', '/routes.js', '/forge.js', '/style.css'):
                 path = WEB / ('index.html' if route in ('/', '/battles') else route[1:])
             elif re.fullmatch(r'/sprites/[a-zA-Z0-9_-]+\.png', route):
                 path = SPRITES / route.split('/')[-1]

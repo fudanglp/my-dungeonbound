@@ -82,6 +82,7 @@ python3 battle_viewer/server.py
 
 - [战斗列表](http://127.0.0.1:8765/)
 - [路线预览](http://127.0.0.1:8765/routes)
+- [赌徒熔炉](http://127.0.0.1:8765/forge) 实时显示下一次锻造的落点与结果。在 build `27260465` 中，读取器使用独立 RNG 重算幸运重抽和本站使用次数，放入物品后会计入消耗品和亲和转换规则。
 - `GET /api/battles` 获取场次列表
 - `GET /api/battles/<文件名>` 获取一场 JSONL 事件
 - `GET /api/equipment/<装备 ID>` 获取一件装备的基础资料和机制
