@@ -116,6 +116,13 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     self.send_json({'status': 'offline'})
                 return
+            if route == '/api/wheel':
+                snapshot = self.server.records.parent / 'wheel_prediction.json'
+                if snapshot.is_file() and time.time() - snapshot.stat().st_mtime < 10:
+                    self.send_json(json.loads(snapshot.read_bytes()))
+                else:
+                    self.send_json({'status': 'offline'})
+                return
             if route == '/api/routes':
                 self.send_json(route_preview(self.server.records.parent))
                 return
@@ -141,9 +148,9 @@ class Handler(BaseHTTPRequestHandler):
                     rows, skipped = read_events(path)
                     self.send_json({'events': rows, 'skipped': skipped})
                     return
-            if route in ('/routes', '/forge'):
+            if route in ('/routes', '/forge', '/wheel'):
                 path = WEB / (route[1:] + '.html')
-            elif route in ('/', '/battles', '/app.js', '/routes.js', '/forge.js', '/style.css'):
+            elif route in ('/', '/battles', '/app.js', '/routes.js', '/forge.js', '/wheel.js', '/style.css'):
                 path = WEB / ('index.html' if route in ('/', '/battles') else route[1:])
             elif re.fullmatch(r'/sprites/[a-zA-Z0-9_-]+\.png', route):
                 path = SPRITES / route.split('/')[-1]
