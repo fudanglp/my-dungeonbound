@@ -4,7 +4,7 @@
 
 ## 装备、人物、任务和技能从哪里来
 
-提取时使用本机游戏 EXE 的副本和单独的 Proton 前缀，以 Godot 的 `--headless` 模式启动。副本的 `override.cfg` 加载临时 GDScript，脚本用 `DirAccess` 枚举 `res://`、用 `FileAccess` 读取内嵌资源，并查询初始化后的装备和人物数据库。仓库按 Steam build 保存结果。最初调查的社区 overlay 另外提供 `Shift+F8` 和 `F9` 导出，相关说明见[早期调查](dungeonbound-analysis-notes.md)。
+提取时使用本机游戏 EXE 的副本和单独的 Proton 前缀，以 Godot 的 `--headless` 模式启动。副本的 `override.cfg` 加载临时 GDScript，脚本用 `DirAccess` 枚举 `res://`、用 `FileAccess` 读取内嵌资源，并查询初始化后的装备和人物数据库。正式运行时也使用同一机制加载仓库脚本。Godot 会把 `override.cfg` 中的 autoload 加入游戏进程，脚本可以监听 `/root/EventBus`、读取节点和资源对象、调用当前版本暴露的方法。游戏原始 GDScript 仍来自 EXE，运行时方法都必须按当前 Steam build 检查。仓库按 Steam build 保存结果。最初调查的社区 overlay 另外提供 `Shift+F8` 和 `F9` 导出，相关说明见[早期调查](dungeonbound-analysis-notes.md)。
 
 | 要查的信息 | 实际读取位置或生成方法 | 仓库文件 |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ jq '.roguelite.round | {floor, step, rivals: ((.rivals // {}) | to_entries | sor
 
 ## 每场战斗怎么采集和查看
 
-本机 Steam 安装目录下的 `override.cfg` 和 `battle_recorder/` 分别链接到仓库内的配置和脚本目录。游戏启动时通过 Godot autoload 加载 `DungeonboundBattleRecorder`，它订阅 `/root/EventBus` 的战斗信号和 `/root/CombatLog.line_added` 的战报文本。`battle_started` 打开一个 `user://battle_records/*.jsonl` 文件，每行一个事件。`seq` 表示该场内的回调顺序，`elapsed_us` 表示从开始记录起经过的微秒。[加载配置](../battle_recorder/override.cfg) · [记录器](../battle_recorder/recorder.gd)
+本机 Steam 安装目录下的 `override.cfg` 和 `battle_recorder/` 分别链接到仓库内的配置和脚本目录。游戏启动时通过 Godot autoload 加载 `DungeonboundBattleRecorder`，它订阅 `/root/EventBus` 的战斗信号和 `/root/CombatLog.line_added` 的战报文本。`growth_recovery.gd` 使用同一个入口观察复活后的角色状态，并在方法签名兼容时请求 resolver 重新建立装备调度。`battle_started` 打开一个 `user://battle_records/*.jsonl` 文件，每行一个事件。`seq` 表示该场内的回调顺序，`elapsed_us` 表示从开始记录起经过的微秒。[加载配置](../battle_recorder/override.cfg) · [记录器](../battle_recorder/recorder.gd) · [复活成长兼容脚本](../battle_recorder/growth_recovery.gd)
 
 查单次伤害时，对照同场的 `damage_dealt`、`line_added`、`status_ticked` 和 `equip_piece_triggered`。`damage_dealt.target.current_hp` 是这笔扣血前的快照；`status_ticked.amount` 也可能是治疗。伤害信号提供目标、类型和数值，确定来源装备还需要战报或代码分支支持。游戏自己的 `user://logs/godot.log` 在含有 `[combat]` 行时也能补查文本。[实际对局示例](equipment-mechanics.md#一段真实的结算顺序)
 

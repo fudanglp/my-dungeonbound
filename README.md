@@ -43,9 +43,11 @@ jq '.effects["trigger/enemy_status"]' data/27229087/equipment-mechanics.json
 
 数据来源、资源路径和提取方法见 [游戏信息获取说明](docs/game-data-sources.md)。升级与融合见 [装备升级与普通熔炉融合](docs/equipment-upgrades-and-fusion.md)。
 
-## 安装游戏内记录器
+## 安装游戏内记录器和运行时脚本
 
-记录器通过 Godot autoload 加载。实际 Steam 游戏目录需要有两个链接，安装前确认目标没有同名文件：
+`override.cfg` 是 Godot 导出游戏支持的配置覆盖文件。游戏启动时，它会把仓库中的 GDScript 作为 autoload 加载到游戏进程内。脚本可以订阅 `/root/EventBus`、读取运行时对象和调用当前版本暴露的方法。这个机制用于只读记录器、路线和转盘读取器，也用于需要在游戏事件后重新建立运行时状态的兼容补丁。游戏原始脚本仍来自 EXE，兼容脚本作为额外 autoload 节点运行。脚本中的节点名、信号名和私有方法名需要按当前 build 重新检查。
+
+实际 Steam 游戏目录需要有两个链接，安装前确认目标没有同名文件：
 
 ```sh
 game_dir="$HOME/.local/share/Steam/steamapps/common/Dungeonbound"
@@ -53,7 +55,13 @@ ln -s "$PWD/battle_recorder/override.cfg" "$game_dir/override.cfg"
 ln -s "$PWD/battle_recorder" "$game_dir/battle_recorder"
 ```
 
-如果游戏目录里已经有旧链接，先确认它们指向当前工作区。安装或修改后重启游戏，正在运行的 Godot 进程不会自动重新加载 autoload 配置。
+如果游戏目录里已经有旧链接，先确认它们指向当前工作区。安装或修改后重启游戏，正在运行的 Godot 进程不会自动重新加载 autoload 配置。`override.cfg` 新增的 autoload 会在下次启动时生效。
+
+当前配置中的运行时脚本分工如下。
+
+- `recorder.gd` 记录战斗事件和装备快照。
+- `route_reader.gd`、`forge_reader.gd` 和 `wheel_reader.gd` 读取路线、赌徒熔炉和命运之轮状态。
+- `growth_recovery.gd` 监听死亡后复活，并在当前 resolver 提供兼容的零参数方法时重新建立扫过列表和装备时钟。它只在检测到复活后调用 `rebuild_sweep()` 和 `_wind_clocks()`，并将结果写入 `user://growth_recovery.log`。如果当前 build 的方法签名不同，它会跳过调用并保留日志。
 
 ### 战斗记录器
 
