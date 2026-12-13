@@ -8,6 +8,9 @@ const LOG_PATH := "user://shop_cost_override.log"
 
 var _poll_left := 0.0
 var _changed := {}
+var _wheel_buttons := {}
+var _wheel_currency_snapshots := {}
+var _wheel_state_snapshots := {}
 
 
 func _ready() -> void:
@@ -69,12 +72,149 @@ func _apply_to_special_encounters() -> void:
 	for node in get_tree().root.find_children("*", "", true, false):
 		if not _is_special_encounter(node):
 			continue
+		if _is_wheel_encounter(node):
+			_track_wheel_buttons(node)
 		_apply_special_node(node)
 		for child in node.find_children("*", "", true, false):
 			_apply_special_node(child)
 	var roguelite := get_node_or_null("/root/Roguelite")
 	if roguelite != null:
 		_apply_wheel_state(roguelite)
+
+
+func _is_wheel_encounter(node: Node) -> bool:
+	if node.name == &"WheelEncounter":
+		return true
+	var script = node.get_script()
+	if script == null:
+		return false
+	return str(script.resource_path).to_lower().ends_with("wheel_encounter.gd")
+
+
+func _track_wheel_buttons(room: Node) -> void:
+	for button in room.find_children("*", "BaseButton", true, false):
+		if not is_instance_valid(button) or button.is_queued_for_deletion():
+			continue
+		var instance_id := button.get_instance_id()
+		if _wheel_buttons.has(instance_id):
+			continue
+		if not _looks_like_spin_button(button):
+			continue
+		var down_callback := _on_wheel_button_down.bind(button)
+		var pressed_callback := _on_wheel_button_pressed.bind(button)
+		button.button_down.connect(down_callback)
+		button.pressed.connect(pressed_callback)
+		_wheel_buttons[instance_id] = true
+		_write("%s: tracked spin button" % button.get_path())
+
+
+func _looks_like_spin_button(button: Node) -> bool:
+	var text := "%s %s %s" % [
+		str(button.name).to_lower(),
+		str(button.get("text")).to_lower(),
+		str(button.get("tooltip_text")).to_lower()
+	]
+	for marker in ["spin", "roll", "wheel", "命运之轮", "转盘", "旋转"]:
+		if text.contains(marker):
+			return true
+	return false
+
+
+func _on_wheel_button_down(button: Node) -> void:
+	_snapshot_wheel_spin_count(button)
+	var game := get_node_or_null("/root/Global")
+	if game == null or not "character_currency" in game:
+		return
+	var run = game.get("current_run")
+	if run == null or not "character_id" in run:
+		return
+	var character_id := str(run.get("character_id"))
+	var currencies = game.get("character_currency")
+	if typeof(currencies) != TYPE_DICTIONARY or not currencies.has(character_id):
+		return
+	var current := int(currencies[character_id])
+	if current <= SPECIAL_COST or _wheel_currency_snapshots.has(button.get_instance_id()):
+		return
+	_set_currency(game, currencies, character_id, SPECIAL_COST)
+	_wheel_currency_snapshots[button.get_instance_id()] = {
+		"game": weakref(game),
+		"character_id": character_id,
+		"before": current
+	}
+	_write("%s: temporary currency %d -> %d" % [button.get_path(), current, SPECIAL_COST])
+
+
+func _on_wheel_button_pressed(button: Node) -> void:
+	var instance_id := button.get_instance_id()
+	if not _wheel_currency_snapshots.has(instance_id) and not _wheel_state_snapshots.has(instance_id):
+		return
+	var timer := get_tree().create_timer(0.05)
+	timer.timeout.connect(_restore_wheel_currency.bind(instance_id), CONNECT_ONE_SHOT)
+
+
+func _restore_wheel_currency(instance_id: int) -> void:
+	_restore_wheel_spin_count(instance_id)
+	if not _wheel_currency_snapshots.has(instance_id):
+		return
+	var snapshot: Dictionary = _wheel_currency_snapshots[instance_id]
+	_wheel_currency_snapshots.erase(instance_id)
+	var game = snapshot.game.get_ref()
+	if game == null or not "character_currency" in game:
+		return
+	var currencies = game.get("character_currency")
+	var character_id: String = snapshot.character_id
+	if typeof(currencies) != TYPE_DICTIONARY or not currencies.has(character_id):
+		return
+	var current := int(currencies[character_id])
+	var before: int = snapshot.before
+	var restored := before if current == SPECIAL_COST else before - SPECIAL_COST
+	_set_currency(game, currencies, character_id, restored)
+	_write("currency restored to %d after spin (was %d)" % [restored, before])
+
+
+func _snapshot_wheel_spin_count(button: Node) -> void:
+	var roguelite := get_node_or_null("/root/Roguelite")
+	if roguelite == null:
+		return
+	var instance_id := button.get_instance_id()
+	if _wheel_state_snapshots.has(instance_id):
+		return
+	for property_info in roguelite.get_property_list():
+		var property_name := str(property_info.get("name", ""))
+		if property_name.to_lower() != "wheel_spins_here":
+			continue
+		var current = roguelite.get(property_name)
+		if typeof(current) not in [TYPE_INT, TYPE_FLOAT]:
+			continue
+		_wheel_state_snapshots[instance_id] = {
+			"node": weakref(roguelite),
+			"property": property_name,
+			"before": current
+		}
+		roguelite.set(property_name, 0)
+		return
+
+
+func _restore_wheel_spin_count(instance_id: int) -> void:
+	if not _wheel_state_snapshots.has(instance_id):
+		return
+	var snapshot: Dictionary = _wheel_state_snapshots[instance_id]
+	_wheel_state_snapshots.erase(instance_id)
+	var roguelite = snapshot.node.get_ref()
+	if roguelite == null:
+		return
+	var property_name: String = snapshot.property
+	var current = roguelite.get(property_name)
+	if typeof(current) not in [TYPE_INT, TYPE_FLOAT]:
+		return
+	var before = snapshot.before
+	var delta = current
+	roguelite.set(property_name, before + delta)
+
+
+func _set_currency(game: Node, currencies: Dictionary, character_id: String, value: int) -> void:
+	currencies[character_id] = value
+	game.set("character_currency", currencies)
 
 
 func _is_special_encounter(node: Node) -> bool:
