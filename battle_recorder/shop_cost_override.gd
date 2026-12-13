@@ -5,7 +5,6 @@ const OVERRIDE_COST := -1
 const ITEM_COST := 1
 const SPECIAL_COST := 1
 const LOG_PATH := "user://shop_cost_override.log"
-const WHEEL_COST_SCRIPT := preload("res://battle_recorder/wheel_cost_override.gd")
 
 var _poll_left := 0.0
 var _changed := {}
@@ -70,10 +69,8 @@ func _apply_to_special_encounters() -> void:
 	for node in get_tree().root.find_children("*", "", true, false):
 		if not _is_special_encounter(node):
 			continue
-		_apply_wheel_script(node)
 		_apply_special_node(node)
 		for child in node.find_children("*", "", true, false):
-			_apply_wheel_script(child)
 			_apply_special_node(child)
 	var roguelite := get_node_or_null("/root/Roguelite")
 	if roguelite != null:
@@ -88,27 +85,6 @@ func _is_special_encounter(node: Node) -> bool:
 		return false
 	var path := str(script.resource_path).to_lower()
 	return path.ends_with("altar_encounter.gd") or path.ends_with("wheel_encounter.gd")
-
-
-func _apply_wheel_script(node: Node) -> void:
-	if not _is_wheel_node(node):
-		return
-	if node.get_script() == WHEEL_COST_SCRIPT:
-		return
-	node.set_script(WHEEL_COST_SCRIPT)
-	var key := "%s:script" % node.get_path()
-	if not _changed.has(key):
-		_changed[key] = true
-		_write("%s = fixed spin_price 1" % node.get_path())
-
-
-func _is_wheel_node(node: Node) -> bool:
-	if node.name == &"WheelEncounter":
-		return true
-	var script = node.get_script()
-	if script == null:
-		return false
-	return str(script.resource_path).to_lower().ends_with("wheel_encounter.gd")
 
 
 func _apply_special_node(node: Node) -> void:
