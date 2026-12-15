@@ -61,7 +61,6 @@ ln -s "$PWD/battle_recorder" "$game_dir/battle_recorder"
 
 - `recorder.gd` 记录战斗事件和装备快照。
 - `route_reader.gd`、`forge_reader.gd` 和 `wheel_reader.gd` 读取路线、赌徒熔炉和命运之轮状态。
-- `growth_recovery.gd` 监听死亡后复活，并在当前 resolver 提供兼容的零参数方法时重新建立扫过列表和装备时钟。它只在检测到复活后调用 `rebuild_sweep()` 和 `_wind_clocks()`，并将结果写入 `user://growth_recovery.log`。如果当前 build 的方法签名不同，它会跳过调用并保留日志。
 
 ### 战斗记录器
 

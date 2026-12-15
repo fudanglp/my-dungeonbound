@@ -30,7 +30,7 @@ jq '.roguelite.round | {floor, step, rivals: ((.rivals // {}) | to_entries | sor
 
 ## 每场战斗怎么采集和查看
 
-本机 Steam 安装目录下的 `override.cfg` 和 `battle_recorder/` 分别链接到仓库内的配置和脚本目录。游戏启动时通过 Godot autoload 加载 `DungeonboundBattleRecorder`，它订阅 `/root/EventBus` 的战斗信号和 `/root/CombatLog.line_added` 的战报文本。`growth_recovery.gd` 使用同一个入口观察复活后的角色状态，并在方法签名兼容时请求 resolver 重新建立装备调度。`battle_started` 打开一个 `user://battle_records/*.jsonl` 文件，每行一个事件。`seq` 表示该场内的回调顺序，`elapsed_us` 表示从开始记录起经过的微秒。[加载配置](../battle_recorder/override.cfg) · [记录器](../battle_recorder/recorder.gd) · [复活成长兼容脚本](../battle_recorder/growth_recovery.gd)
+本机 Steam 安装目录下的 `override.cfg` 和 `battle_recorder/` 分别链接到仓库内的配置和脚本目录。游戏启动时通过 Godot autoload 加载 `DungeonboundBattleRecorder`，它订阅 `/root/EventBus` 的战斗信号和 `/root/CombatLog.line_added` 的战报文本。`battle_started` 打开一个 `user://battle_records/*.jsonl` 文件，每行一个事件。`seq` 表示该场内的回调顺序，`elapsed_us` 表示从开始记录起经过的微秒。[加载配置](../battle_recorder/override.cfg) · [记录器](../battle_recorder/recorder.gd)
 
 查单次伤害时，对照同场的 `damage_dealt`、`line_added`、`status_ticked` 和 `equip_piece_triggered`。`damage_dealt.target.current_hp` 是这笔扣血前的快照；`status_ticked.amount` 也可能是治疗。伤害信号提供目标、类型和数值，确定来源装备还需要战报或代码分支支持。游戏自己的 `user://logs/godot.log` 在含有 `[combat]` 行时也能补查文本。[实际对局示例](equipment-mechanics.md#一段真实的结算顺序)
 

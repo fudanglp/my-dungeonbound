@@ -1,5 +1,13 @@
 # 神圣火花的伤害结算
 
+## build 27373546 复核
+
+当前游戏中的 `divine_spark` 已从 Common 升为 Uncommon。基础字段仍为 `sweep` 触发、`smite` 效果、`trigger_amount = 1`、`trigger_per_rule = "status:regen"`，并保留 `+1 Speed`。当前游戏生成的说明显示该速度还会使攻击冷却缩短 0.4 秒。
+
+用当前 build 的 `EquipmentDB.get_leveled_item("divine_spark", level)` 读取 1 至 10 级，`trigger_amount` 依次为 **1 / 1 / 2 / 2 / 3 / 3 / 4 / 4 / 5 / 5**。旧版记录中的 **1 至 10** 系数只适用于 build `27229087`。当前原始定义的 `trigger_amount` 仍为 1，没有显式设置 `trigger_level_step`。新稀有度和当前版本的默认缩放规则共同决定升级结果。
+
+当前对象仍提供 `make_leveled`、`_scale_trigger_amount`、`spark_at_level` 和 `regen_spark` 方法。发布版 EXE 没有向 `GDScript.get_source_code()` 暴露这些方法的源文本，当前复核据运行时数据库查询完成。build `27373546` 的 `_counted_amount`、`_smite_hit` 和格挡结算分支还没有与旧版逐行比较，下面的伤害流程和实战案例仍标注为 build `27229087`。
+
 适用版本为 Dungeonbound Steam build `27229087`。下列脚本名和行号来自本机游戏包中的 GDScript token 行号。伪代码只保留与普通神圣火花有关的分支。
 
 ## 一次扫过会造成多少伤害
