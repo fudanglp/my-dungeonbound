@@ -1,6 +1,6 @@
 # Dungeonbound 游戏信息怎么获取
 
-本文记录本机 Steam AppID `5200620`、build `27229087` 的数据来源。查基础数值用游戏资源，查某一局出现的阵容用存档，查某一次扣血用战斗记录；要解释计算顺序，再对照同一 build 的脚本。[装备机制说明](equipment-mechanics.md)
+本文记录本机 Steam AppID `5200620`、build `27373546` 的静态数据来源。查基础数值用游戏资源，查某一局出现的阵容用存档，查某一次扣血用战斗记录。脚本行号和触发处理函数索引目前仍对应 build `27229087`，见[历史装备机制说明](equipment-mechanics.md)。
 
 ## 装备、人物、任务和技能从哪里来
 
@@ -8,14 +8,14 @@
 
 | 要查的信息 | 实际读取位置或生成方法 | 仓库文件 |
 | --- | --- | --- |
-| 782 个基础装备 ID 及原始数值 | `res://game/data/items.json`，保留零值和 `retired` 字段 | [equipment.json](../data/27229087/equipment.json) |
-| 人物和基础属性 | `CharacterDB._characters` 的 9 个基础角色，加上 `res://game/data/roguelite_characters.json` 的 44 条定义 | [characters.json](../data/27229087/characters.json) |
-| 任务、目标及奖励 | `res://game/data/quests.json` 和 `roguelite_quests.json` | [quests.json](../data/27229087/quests.json) |
-| 技能树及前置关系 | `res://game/data/skill_trees/*.json` | [skills.json](../data/27229087/skills.json) |
-| 装备词条与效果说明 | 以装备 ID 关联原始字段、`EquipmentDB._items` 中装备的 `english_description()` 及锻造等规则表 | [affixes.json](../data/27229087/affixes.json) |
-| 触发时机与伤害处理函数 | 读取游戏包的 `.gdc`，按 GDScript token 和行号定位条件与效果分支，再关联装备字段、运行时标志及使用该分支的 ID | [equipment-mechanics.json](../data/27229087/equipment-mechanics.json) |
+| 801 个基础装备 ID 及原始数值 | `res://game/data/items.json`，保留零值和 `retired` 字段 | [equipment.json](../data/27373546/equipment.json) |
+| 人物和基础属性 | `CharacterDB._characters` 的 9 个基础角色，加上 `res://game/data/roguelite_characters.json` 的 44 条定义 | [characters.json](../data/27373546/characters.json) |
+| 任务、目标及奖励 | `res://game/data/quests.json` 和 `roguelite_quests.json` | [quests.json](../data/27373546/quests.json) |
+| 技能树及前置关系 | `res://game/data/skill_trees/*.json` | [skills.json](../data/27373546/skills.json) |
+| 装备词条与效果说明 | 以装备 ID 关联原始字段、`EquipmentDB._items` 中装备的 `english_description()` 及锻造等规则表 | [affixes.json](../data/27373546/affixes.json) |
+| 触发时机与伤害处理函数 | 已解析的 GDScript 分支、运行时标志和脚本行号索引，仅对应旧 build | [旧版 equipment-mechanics.json](../data/27229087/equipment-mechanics.json) |
 
-核对版本可在 `~/.local/share/Steam/steamapps/appmanifest_5200620.acf` 查 `buildid`。索引中的行号对应提取时的游戏脚本。仓库已保存上述 JSON；生成这些静态表的临时导出及索引脚本尚未纳入版本控制。
+提取时从当前游戏 EXE 的隔离副本以 Proton headless 启动，通过 Godot 读取嵌入资源和初始化后的装备、角色及任务数据库。核对版本可在 `~/.local/share/Steam/steamapps/appmanifest_5200620.acf` 查 `buildid`。当前 build 的装备机制分支索引尚待重新解析，因此旧机制说明继续单独标记为 `27229087`。
 
 ## 下一场对手和本场对手怎么查
 

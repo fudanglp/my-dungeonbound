@@ -1,6 +1,6 @@
 # Dungeonbound 本地分析工具
 
-这个仓库保存 Dungeonbound Steam build `27229087` 的本地数据、战斗记录器、路线预览和分析文档。Steam AppID 为 `5200620`。工具面向本机单人或异步对战数据的观察，记录器和路线读取器只读取游戏状态，不修改战斗结果。
+这个仓库保存 Dungeonbound Steam build `27373546` 的本地游戏数据、战斗记录器、路线预览和分析文档。历史分析资料仍按其验证时的 build 标注。Steam AppID 为 `5200620`。工具面向本机单人或异步对战数据的观察，记录器和路线读取器只读取游戏状态，不修改战斗结果。
 
 ## 第一次检出
 
@@ -22,22 +22,22 @@ git submodule update --init --recursive
 
 ## 已提取的数据
 
-`data/27229087/` 保存从同版本游戏资源提取的 JSON。
+`data/27373546/` 保存当前 build 的 JSON 数据。`data/27229087/` 保留旧 build 的数据和机制索引。
 
 | 文件 | 内容 |
 | --- | --- |
-| `equipment.json` | 782 条装备原始定义和非空字段 |
-| `equipment-mechanics.json` | 装备触发时机、条件、效果处理函数和升级/融合关联 |
-| `affixes.json` | 装备游戏说明、词条字段反查和规则表 |
-| `characters.json` | 基础角色和 Roguelite 角色定义 |
-| `quests.json` | 常规任务和 Roguelite 任务 |
+| `equipment.json` | 801 条装备原始定义，含 66 条 retired 标记 |
+| `affixes.json` | 当前 build 的装备说明、词条字段反查和规则常量 |
+| `characters.json` | 9 个基础角色和 44 个 Roguelite 角色 |
+| `quests.json` | 28 条常规任务和 85 条 Roguelite 任务 |
 | `skills.json` | 12 棵技能树和 504 个技能节点 |
+| 历史机制索引 | build `27229087` 的触发处理函数和脚本行号见 [旧版 equipment-mechanics.json](data/27229087/equipment-mechanics.json) |
 
 常用查询：
 
 ```sh
-jq '.items[] | select(.id == "kitchen_knife")' data/27229087/equipment.json
-jq '.by_item.kitchen_knife' data/27229087/equipment-mechanics.json
+jq '.items[] | select(.id == "kitchen_knife")' data/27373546/equipment.json
+jq '.by_item.kitchen_knife' data/27373546/affixes.json
 jq '.effects["trigger/enemy_status"]' data/27229087/equipment-mechanics.json
 ```
 
@@ -94,7 +94,7 @@ python3 battle_viewer/server.py
 - [赌徒熔炉](http://127.0.0.1:8765/forge) 实时显示下一次锻造的落点与结果。在 build `27260465` 中，读取器使用独立 RNG 重算幸运重抽和本站使用次数，放入物品后会计入消耗品和亲和转换规则。
 - `GET /api/battles` 获取场次列表
 - `GET /api/battles/<文件名>` 获取一场 JSONL 事件
-- `GET /api/equipment/<装备 ID>` 获取一件装备的基础资料和机制
+- `GET /api/equipment/<装备 ID>` 获取 build `27229087` 的装备资料和机制索引
 - `GET /api/routes` 获取当前路线预览
 - `GET /api/wheel-history` 获取转盘历史
 
